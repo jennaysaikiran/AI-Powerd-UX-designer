@@ -48,6 +48,13 @@ em { font-style: normal; color: var(--cyan); }
 .bootline { width: min(320px, 70vw); height: 1px; background: var(--line); overflow: hidden; }
 .bootline b { display: block; height: 100%; background: linear-gradient(90deg, var(--blue), var(--cyan)); transform: scaleX(0); transform-origin: left; }
 .bootmsg { color: var(--mute); }
+.enterBtn { display: grid; grid-template-columns: auto auto; align-items: center; column-gap: 12px; margin-top: 14px; padding: 14px 30px 14px 22px; border: 1px solid var(--cyan); border-radius: 999px; color: var(--text); background: rgba(65, 216, 255, .08); box-shadow: 0 0 28px rgba(65, 216, 255, .25), inset 0 0 18px rgba(65, 216, 255, .12); opacity: 0; transform: translateY(10px); pointer-events: none; transition: opacity .6s var(--ease), transform .6s var(--ease), background .3s, box-shadow .3s; }
+.loader.ready .enterBtn { opacity: 1; transform: none; pointer-events: auto; animation: enterGlow 2s ease-in-out infinite; }
+.enterBtn:hover { background: rgba(65, 216, 255, .18); }
+.enterBtn svg { grid-row: span 2; width: 22px; height: 22px; fill: var(--cyan); }
+.enterBtn span { font-family: var(--display); font-weight: 800; font-size: 1.1rem; letter-spacing: .32em; text-transform: uppercase; text-align: left; }
+.enterBtn small { font-family: var(--mono); font-size: .58rem; letter-spacing: .16em; text-transform: uppercase; color: var(--mute); text-align: left; }
+@keyframes enterGlow { 50% { box-shadow: 0 0 44px rgba(65, 216, 255, .45), inset 0 0 18px rgba(65, 216, 255, .2); } }
 
 /* ---------- header ---------- */
 .header { position: fixed; inset: 0 0 auto 0; z-index: 30; height: var(--header); display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; padding: 0 var(--pad); }

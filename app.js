@@ -110,7 +110,6 @@
   /* ---------- sound: try to play with audio; browsers may block it until the visitor interacts ---------- */
   const soundBtn = $('#soundBtn');
   let soundOn = true, soundBlocked = false;
-  try { soundOn = localStorage.getItem('sj-sound') !== 'off'; } catch (e) {}
   function renderSound() {
     const audible = soundOn && !soundBlocked;
     soundBtn.classList.toggle('muted', !audible);
@@ -133,7 +132,6 @@
     if (soundBlocked) { soundBlocked = false; soundOn = true; }
     else soundOn = !soundOn;
     hv.muted = !soundOn;
-    try { localStorage.setItem('sj-sound', soundOn ? 'on' : 'off'); } catch (err) {}
     renderSound();
   });
   ['pointerdown', 'keydown', 'touchstart'].forEach((ev) => addEventListener(ev, (e) => { if (!e.target.closest || !e.target.closest('#soundBtn')) unblock(); }, { passive: true }));
@@ -351,14 +349,27 @@
     const p = Math.min(1, (now - t0) / 1600);
     boot.textContent = WORD.slice(0, Math.ceil(p * WORD.length));
     bootbar.style.transform = `scaleX(${p})`;
-    if ((p >= 1 && fontsReady && probed) || skip) {
-      try { buildPreviews(); } catch (err) { /* previews are optional */ }
-      loader.classList.add('out'); setTimeout(() => loader.remove(), 1000);
-      started = true; last = performance.now();
-      requestAnimationFrame(frame);
-      return;
-    }
+    if (skip) { startFilm(); return; }
+    if (p >= 1 && fontsReady && probed) { showEnter(); return; }
     requestAnimationFrame(loading);
   })(t0);
+
+  // the visitor's click on ENTER is what lets the browser play the film with sound
+  function showEnter() {
+    const btn = $('#enterBtn');
+    loader.classList.add('ready');
+    btn.addEventListener('click', () => {
+      soundOn = true; soundBlocked = false; renderSound();
+      if (hvReady) { hv.muted = false; hv.currentTime = 0; hv.play().catch(() => {}); }
+      startFilm();
+    }, { once: true });
+    setTimeout(() => btn.focus(), 50);
+  }
+  function startFilm() {
+    try { buildPreviews(); } catch (err) { /* previews are optional */ }
+    loader.classList.add('out'); setTimeout(() => loader.remove(), 1000);
+    started = true; last = performance.now();
+    requestAnimationFrame(frame);
+  }
   if (skip) loader.style.transition = 'none';
 })();
