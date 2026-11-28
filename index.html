@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>SAIKIRAN JENNAY — AI-Powered UX Designer</title>
+  <meta name="description" content="Saikiran Jennay — Senior AI Product & UX/UI Designer. 7 years designing healthcare, AI/agentic, SaaS and enterprise B2B products. Hyderabad, India.">
+  <meta name="theme-color" content="#000000">
+  <meta property="og:title" content="Saikiran Jennay — AI-Powered UX Designer">
+  <meta property="og:description" content="A cinematic 2027 portfolio: AI chatbot UX, HIPAA healthcare, enterprise SaaS, design systems and motion.">
+  <meta property="og:image" content="assets/img/saikiran.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Saira:wght@300;400;500;600;700&family=Tektur:wght@500;700;800;900&display=swap" rel="stylesheet">
+  <link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg">
+  <link rel="apple-touch-icon" href="assets/img/favicon.svg">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- the film: rendered live on canvas -->
+  <canvas id="film" class="film" aria-hidden="true"></canvas>
+  <!-- optional hero video for the intro: drop your clip at assets/video/hero.mp4 -->
+  <video id="heroVideo" class="film hv" muted playsinline preload="auto" aria-hidden="true" data-src="assets/video/hero.mp4"></video>
+  <div class="shade" aria-hidden="true"></div>
+  <div class="scan" aria-hidden="true"></div>
+  <div class="grain" aria-hidden="true"></div>
+
+  <!-- loader -->
+  <div class="loader" id="loader" aria-hidden="true">
+    <div class="boot"><span id="boot"></span><i class="caret"></i></div>
+    <div class="bootline"><b id="bootbar"></b></div>
+    <p class="bootmsg label" id="bootmsg">initialising neural film · ux.os 2027</p>
+  </div>
+
+  <!-- header -->
+  <header class="header">
+    <button class="brand" data-ch="0" aria-label="Back to start">
+      <span class="mark">SJ</span><span>SAIKIRAN</span>
+    </button>
+    <nav class="nav" aria-label="Chapters">
+      <button data-ch="1">About</button>
+      <button data-ch="2">Skills</button>
+      <button data-ch="3">Process</button>
+      <button data-ch="4">Work</button>
+      <button data-ch="5">Contact</button>
+    </nav>
+    <div class="hright">
+      <span class="tc"><span id="tcNow">00:00</span> / <span id="tcDur">00:00</span></span>
+      <button class="soundBtn" id="soundBtn" aria-pressed="true" aria-label="Turn sound off">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path class="spk" d="M4 9h4l5-4v14l-5-4H4z"/><path class="wave" d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12"/><path class="x" d="M16 9l5 6M21 9l-5 6"/></svg>
+        <span>Sound on</span>
+      </button>
+      <button class="menuBtn" id="menuBtn" aria-expanded="false" aria-controls="menu"><i></i><i></i><span>Menu</span></button>
+    </div>
+  </header>
+
+  <!-- chapter titles -->
+  <div class="name intro" id="n0">
+    <p class="label kicker">Portfolio · 2027 Edition</p>
+    <h1 class="word">SAIKIRAN</h1>
+    <span class="rule"></span>
+    <p class="sub">AI-Powered UX Designer</p>
+    <p class="meta">Creative &amp; Technologist · Senior Product &amp; UX/UI Designer · 7 yrs · Hyderabad</p>
+  </div>
+  <div class="name" id="n1"><p class="label kicker">Chapter 01</p><h2 class="word">ABOUT</h2><span class="rule"></span></div>
+  <div class="name" id="n2"><p class="label kicker">Chapter 02</p><h2 class="word">SKILLS</h2><span class="rule"></span></div>
+  <div class="name" id="n3"><p class="label kicker">Chapter 03</p><h2 class="word">PROCESS</h2><span class="rule"></span></div>
+  <div class="name" id="n4"><p class="label kicker">Chapter 04</p><h2 class="word">WORK</h2><span class="rule"></span></div>
+  <div class="name" id="n5"><p class="label kicker">Chapter 05</p><h2 class="word">CONTACT</h2><span class="rule"></span></div>
+
+  <!-- 01 ABOUT -->
+  <section class="panel p-about" id="p1" aria-label="About">
+    <div class="pscroll">
+      <div class="about-top">
+        <figure class="portrait">
+          <img src="assets/img/saikiran.jpg" alt="Saikiran Jennay at his desk" loading="lazy">
+          <figcaption class="label">ID · SJ-1994 · HYD</figcaption>
+        </figure>
+        <div>
+          <p class="label">01 / About</p>
+          <h3 class="ph">I design AI products people <em>actually trust.</em></h3>
+        </div>
+      </div>
+      <p class="lead">Senior UX &amp; Product Designer with <b>7 years</b> crafting human-centred, scalable products across healthcare, AI &amp; agentic systems, SaaS, HR tech, fintech and B2B enterprise. I pair deep research with AI-accelerated workflows to ship faster, without cutting corners on accessibility or compliance.</p>
+      <div class="stats">
+        <div><b data-count="7">7</b><span>+ years</span><small>Product design</small></div>
+        <div><b data-count="18">18</b><span>%</span><small>Engagement lift · SVG micro-interactions</small></div>
+        <div><b data-count="15">15</b><span>%</span><small>CTR lift · campaigns</small></div>
+        <div><b>AAA</b><span></span><small>WCAG 2.2 · ADA · 508</small></div>
+      </div>
+      <ol class="timeline">
+        <li><span class="yr">2025 — 26</span><b>Sr. UX/UI Designer</b><i>Tekreant · LIS, Mr Yoda, Newkind, SecuFusion</i></li>
+        <li><span class="yr">2024 — 25</span><b>UI/UX Designer</b><i>DataSkate · AI SaaS migration (T2X)</i></li>
+        <li><span class="yr">2022 — 24</span><b>UI/UX Designer</b><i>Ceipal · ATS, HRTech, enterprise SaaS</i></li>
+        <li><span class="yr">2019 — 22</span><b>UI/UX &amp; Visual Designer</b><i>Quess Corp · mobile, marketing, product</i></li>
+      </ol>
+      <p class="edu label">M.Des Product Design · JNAFAU (2025–27, pursuing) · B.Com 2019 · Diploma Multimedia</p>
+    </div>
+  </section>
+
+  <!-- 02 SKILLS -->
+  <section class="panel p-skills" id="p2" aria-label="Skills">
+    <div class="pscroll">
+      <p class="label">02 / Skills</p>
+      <h3 class="ph">Human insight, <em>machine speed.</em></h3>
+      <div class="sgroup">
+        <h4><span>UX craft</span></h4>
+        <ul class="chips">
+          <li>User research</li><li>Heuristic evaluation</li><li>Journey maps</li><li>Information architecture</li><li>Task flows</li><li>Usability testing</li><li>Design systems</li><li>Data visualisation</li><li>Gamification</li><li>Map-based UX</li>
+        </ul>
+      </div>
+      <div class="sgroup ai">
+        <h4><span>AI toolkit</span><em>agentic workflow</em></h4>
+        <ul class="chips">
+          <li>Claude</li><li>ChatGPT</li><li>Copilot</li><li>UX Pilot</li><li>Visily</li><li>Adobe Firefly</li><li>Magnific</li><li>Grok</li><li>AI chatbot &amp; agent UX</li>
+        </ul>
+      </div>
+      <div class="sgroup">
+        <h4><span>Design &amp; motion</span></h4>
+        <ul class="chips">
+          <li>Figma</li><li>Adobe XD</li><li>Sketch</li><li>Photoshop</li><li>Illustrator</li><li>InDesign</li><li>After Effects</li><li>SVGator</li><li>LottieFiles</li><li>AEM</li>
+        </ul>
+      </div>
+      <div class="sgroup">
+        <h4><span>Compliance</span></h4>
+        <ul class="chips">
+          <li>HIPAA (USA)</li><li>GDPR (EU)</li><li>WCAG 2.2 AA/AAA</li><li>ADA</li><li>Section 508</li><li>NVDA / JAWS testing</li>
+        </ul>
+      </div>
+      <div class="sgroup">
+        <h4><span>Build &amp; collaborate</span></h4>
+        <ul class="chips">
+          <li>HTML5</li><li>CSS3</li><li>JavaScript</li><li>Webflow</li><li>WordPress</li><li>Miro</li><li>Jira</li><li>Confluence</li><li>Zeplin</li><li>HubSpot</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- 03 PROCESS -->
+  <section class="panel p-process" id="p3" aria-label="Design process">
+    <div class="proc-head">
+      <p class="label">03 / Process · Double Diamond + AI</p>
+      <div class="ptabs" id="ptabs" role="tablist"></div>
+    </div>
+    <div class="pstage" id="pstage" aria-live="polite"></div>
+  </section>
+
+  <!-- 04 WORK -->
+  <section class="panel p-work" id="p4" aria-label="Selected work">
+    <div class="work-head">
+      <div>
+        <p class="label">04 / Selected work · 2019 — 2026</p>
+        <h3 class="ph">Products in the wild.</h3>
+      </div>
+      <div class="work-ctrl">
+        <div class="filters" id="filters"></div>
+        <div class="arrows">
+          <button id="prevW" aria-label="Previous projects">&larr;</button>
+          <button id="nextW" aria-label="Next projects">&rarr;</button>
+        </div>
+      </div>
+    </div>
+    <div class="reel" id="reel"></div>
+  </section>
+
+  <!-- 05 CONTACT -->
+  <section class="panel p-contact" id="p5" aria-label="Contact">
+    <p class="label">05 / Contact · open to 2027 roles</p>
+    <h3 class="ph big">Let's build <em>what's next.</em></h3>
+    <a class="mail" href="mailto:jennaysaikiran@gmail.com">jennaysaikiran@gmail.com</a>
+    <div class="cta">
+      <a class="btn solid" href="mailto:jennaysaikiran@gmail.com">Say hello</a>
+      <a class="btn" href="assets/docs/Saikiran-Jennay-Resume.pdf" target="_blank" rel="noopener">Résumé ↗</a>
+      <a class="btn" href="https://www.linkedin.com/in/jennay-sikiran/" target="_blank" rel="noopener">LinkedIn ↗</a>
+      <a class="btn" href="https://www.behance.net/jennaysai" target="_blank" rel="noopener">Behance ↗</a>
+      <a class="btn" href="https://github.com/jennaysaikiran" target="_blank" rel="noopener">GitHub ↗</a>
+    </div>
+    <p class="label cline"><a href="tel:+916300030330">+91 63000 30330</a> · Hyderabad, India · Remote worldwide</p>
+  </section>
+
+  <!-- bottom HUD -->
+  <div class="hud">
+    <span class="label" id="chLabel">00 · Intro</span>
+    <span class="label hold" id="holdLabel">Reading · film paused</span>
+  </div>
+  <div class="chapters" id="chapters" aria-hidden="true"></div>
+  <div class="progress"><b id="progress"></b></div>
+  <button class="pauseBtn" id="pauseBtn" aria-label="Pause the film"><i></i><i></i></button>
+  <p class="hint label" id="hint">Scroll · swipe · or press → to explore</p>
+
+  <!-- menu -->
+  <div class="menu" id="menu" role="dialog" aria-modal="true" aria-label="Menu">
+    <div class="menu-top">
+      <span class="brand"><span class="mark">SJ</span><span>SAIKIRAN</span></span>
+      <button class="closeBtn" id="closeBtn">Close ✕</button>
+    </div>
+    <div class="menu-body">
+      <ol class="menu-list">
+        <li><button data-ch="0" data-pv="0"><span>00</span>Intro</button></li>
+        <li><button data-ch="1" data-pv="1"><span>01</span>About</button></li>
+        <li><button data-ch="2" data-pv="2"><span>02</span>Skills</button></li>
+        <li><button data-ch="3" data-pv="3"><span>03</span>Process</button></li>
+        <li><button data-ch="4" data-pv="4"><span>04</span>Work</button></li>
+        <li><button data-ch="5" data-pv="5"><span>05</span>Contact</button></li>
+      </ol>
+      <div class="preview" id="preview"></div>
+    </div>
+    <p class="label menu-foot"><a href="mailto:jennaysaikiran@gmail.com">jennaysaikiran@gmail.com</a> · © 2027 Saikiran Jennay</p>
+  </div>
+
+  <!-- project modal -->
+  <div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="mTitle">
+    <div class="mbox">
+      <button class="closeBtn mclose" id="mClose">Close ✕</button>
+      <div class="mimg" id="mImg"></div>
+      <div class="mtxt">
+        <p class="label" id="mTag"></p>
+        <h3 id="mTitle"></h3>
+        <p id="mDesc"></p>
+        <dl id="mMeta"></dl>
+        <ul class="chips" id="mTags"></ul>
+        <a class="btn solid" id="mLink" target="_blank" rel="noopener">Visit live ↗</a>
+      </div>
+    </div>
+  </div>
+
+  <script src="film.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
