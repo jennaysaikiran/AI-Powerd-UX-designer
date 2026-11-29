@@ -1,0 +1,128 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#030407;--text:#eef3fa;--soft:#cbd5e2;--mute:#8b98ad;--cyan:#41d8ff;--blue:#2f7bff;--mag:#ff3fd8;--amber:#ffb547}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{background:var(--bg);overflow:hidden}
+.stage{position:relative;overflow:hidden;background:var(--bg);font-family:"Space Grotesk",sans-serif;color:var(--text)}
+.be .stage{width:1600px;height:205px}
+.li .stage{width:792px;height:198px}
+
+/* video-frame backdrop */
+.city{position:absolute;inset:0;background:url(bg-city.jpg) center 40%/cover;opacity:.32;filter:saturate(1.3) contrast(1.1)}
+.be .city{left:auto;width:62%;-webkit-mask:linear-gradient(90deg,transparent,#000 45%)}
+.li .city{-webkit-mask:linear-gradient(90deg,#000 10%,rgba(0,0,0,.35) 55%,transparent 90%)}
+.shade{position:absolute;inset:0;background:
+  radial-gradient(120% 90% at 50% 120%,rgba(47,123,255,.22),transparent 60%),
+  linear-gradient(180deg,rgba(3,4,7,.55),rgba(3,4,7,.1) 40%,rgba(3,4,7,.85))}
+
+/* perspective grid floor */
+.floor{position:absolute;left:-50%;right:-50%;bottom:-40px;height:150px;transform:perspective(220px) rotateX(62deg);transform-origin:50% 100%;
+  background-image:linear-gradient(rgba(65,216,255,.55) 1px,transparent 1px),linear-gradient(90deg,rgba(65,216,255,.55) 1px,transparent 1px);
+  background-size:28px 28px;-webkit-mask:linear-gradient(0deg,#000 10%,transparent 85%);opacity:.55}
+.horizon{position:absolute;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,var(--cyan),var(--mag),transparent);box-shadow:0 0 12px var(--cyan)}
+.be .horizon{top:150px}.li .horizon{top:150px}
+
+/* 3D cube */
+.scene{position:absolute;perspective:600px}
+.cube{position:relative;transform-style:preserve-3d;transform:rotateX(-24deg) rotateY(38deg)}
+.cube .f{position:absolute;inset:0;border:1px solid rgba(65,216,255,.9);background:linear-gradient(135deg,rgba(65,216,255,.18),rgba(47,123,255,.04));box-shadow:inset 0 0 18px rgba(65,216,255,.35),0 0 10px rgba(65,216,255,.25)}
+.cube .f.t{background:linear-gradient(135deg,rgba(255,63,216,.25),rgba(65,216,255,.06));border-color:rgba(255,120,230,.9)}
+.cube .core{position:absolute;inset:28%;transform-style:preserve-3d;transform:rotateY(45deg) rotateX(45deg)}
+.cube .core .f{border-color:var(--amber);background:rgba(255,181,71,.12);box-shadow:inset 0 0 10px rgba(255,181,71,.6),0 0 8px rgba(255,181,71,.5)}
+.cube .lbl{position:absolute;inset:0;display:grid;place-items:center;font:600 13px "JetBrains Mono",monospace;color:#fff;text-shadow:0 0 8px var(--cyan)}
+
+/* orb + rings */
+.orb{position:absolute;border-radius:50%;background:radial-gradient(circle at 32% 28%,#fff 0,#bff3ff 8%,var(--cyan) 22%,var(--blue) 48%,#140a3a 78%,#05030f 100%);box-shadow:0 0 30px rgba(65,216,255,.55),0 0 80px rgba(47,123,255,.35),inset -8px -10px 20px rgba(0,0,0,.6)}
+.ring{position:absolute;border-radius:50%;border:2px solid rgba(65,216,255,.85);box-shadow:0 0 14px rgba(65,216,255,.6),inset 0 0 14px rgba(65,216,255,.4)}
+.ring.m{border-color:rgba(255,63,216,.8);box-shadow:0 0 14px rgba(255,63,216,.6)}
+
+/* glass pill shards */
+.shard{position:absolute;border-radius:6px;background:linear-gradient(135deg,rgba(255,255,255,.22),rgba(65,216,255,.05));border:1px solid rgba(255,255,255,.25);backdrop-filter:blur(2px);transform:perspective(300px) rotateY(-35deg) rotateX(18deg);box-shadow:0 8px 20px rgba(0,0,0,.5)}
+
+/* pipeline */
+.pipe{position:absolute;transform:perspective(700px) rotateY(-14deg) rotateX(6deg);transform-origin:left center}
+.pipe svg{position:absolute;inset:0;overflow:visible}
+.node{position:absolute;padding:6px 9px;border-radius:9px;background:rgba(8,14,26,.82);border:1px solid rgba(65,216,255,.45);box-shadow:0 0 0 1px rgba(255,255,255,.03),0 10px 24px rgba(0,0,0,.6),0 0 16px rgba(65,216,255,.18);white-space:nowrap}
+.node b{display:block;font:600 7px "JetBrains Mono",monospace;letter-spacing:.14em;color:var(--cyan);text-transform:uppercase}
+.node span{font:500 11px "Space Grotesk";color:#fff}
+.node.mag{border-color:rgba(255,63,216,.55)}.node.mag b{color:#ff8be8}
+.node.amb{border-color:rgba(255,181,71,.6)}.node.amb b{color:var(--amber)}
+.dot{position:absolute;width:6px;height:6px;border-radius:50%;background:#fff;box-shadow:0 0 6px #fff,0 0 12px var(--cyan)}
+
+/* copy */
+.copy{position:absolute}
+.kick{font:600 8.5px "JetBrains Mono",monospace;letter-spacing:.28em;color:var(--cyan);text-transform:uppercase;display:flex;align-items:center;gap:8px}
+.kick i{width:22px;height:1px;background:var(--cyan);box-shadow:0 0 6px var(--cyan)}
+h1{font-weight:700;letter-spacing:-.02em;line-height:.92;margin-top:6px;background:linear-gradient(92deg,#fff 0%,#dff7ff 40%,var(--cyan) 70%,var(--mag) 100%);-webkit-background-clip:text;color:transparent;filter:drop-shadow(0 0 14px rgba(65,216,255,.25))}
+.sub{margin-top:7px;font-weight:500;color:var(--soft)}
+.sub em{font-style:normal;color:#fff}
+.chips{display:flex;flex-wrap:wrap;gap:5px;margin-top:9px}
+.chip{font:500 8.5px "JetBrains Mono",monospace;padding:3px 7px;border-radius:999px;border:1px solid rgba(65,216,255,.35);background:rgba(65,216,255,.07);color:#dbefff}
+.chip.h{border-color:rgba(255,63,216,.5);background:rgba(255,63,216,.1)}
+.url{font:500 8px "JetBrains Mono",monospace;color:var(--mute);letter-spacing:.08em}
+.url b{color:var(--cyan);font-weight:600}
+.scan{position:absolute;inset:0;background:repeating-linear-gradient(0deg,rgba(255,255,255,.025) 0 1px,transparent 1px 3px);pointer-events:none}
+.vig{position:absolute;inset:0;box-shadow:inset 0 0 80px rgba(0,0,0,.85);pointer-events:none}
+</style></head>
+<body>
+<div class="stage" id="s"></div>
+<script>
+const v=new URLSearchParams(location.search).get('v')||'be';
+document.body.className=v;
+const cube=(x,y,s,lbl)=>`<div class="scene" style="left:${x}px;top:${y}px;width:${s}px;height:${s}px"><div class="cube" style="width:${s}px;height:${s}px">
+${['translateZ','rotateY(90deg) translateZ','rotateY(180deg) translateZ','rotateY(-90deg) translateZ','rotateX(90deg) translateZ','rotateX(-90deg) translateZ'].map((t,i)=>`<div class="f ${i==4?'t':''}" style="transform:${t.replace('translateZ','translateZ('+s/2+'px)')}"></div>`).join('')}
+<div class="core">${[0,1,2,3,4,5].map(i=>`<div class="f" style="transform:${['','rotateY(90deg) ','rotateY(180deg) ','rotateY(-90deg) ','rotateX(90deg) ','rotateX(-90deg) '][i]}translateZ(${s*0.22}px)"></div>`).join('')}</div>
+<div class="lbl">${lbl||''}</div></div></div>`;
+const orb=(x,y,d)=>`<div class="orb" style="left:${x}px;top:${y}px;width:${d}px;height:${d}px"></div>
+<div class="ring" style="left:${x-d*.55}px;top:${y+d*.32}px;width:${d*2.1}px;height:${d*.42}px;transform:rotate(-12deg)"></div>
+<div class="ring m" style="left:${x-d*.3}px;top:${y+d*.1}px;width:${d*1.6}px;height:${d*.8}px;transform:rotate(28deg);opacity:.7"></div>`;
+const shard=(x,y,w,h,r)=>`<div class="shard" style="left:${x}px;top:${y}px;width:${w}px;height:${h}px;transform:perspective(300px) rotateY(-35deg) rotateX(18deg) rotate(${r}deg)"></div>`;
+const node=(x,y,k,t,c)=>`<div class="node ${c||''}" style="left:${x}px;top:${y}px"><b>${k}</b><span>${t}</span></div>`;
+const chips=(a)=>`<div class="chips">${a.map((c,i)=>`<span class="chip ${i<2?'h':''}">${c}</span>`).join('')}</div>`;
+const base=`<div class="city"></div><div class="shade"></div><div class="floor"></div><div class="horizon"></div>`;
+const end=`<div class="scan"></div><div class="vig"></div>`;
+
+const pipeline=(x,y,w,h)=>{
+  const P=[[0,.55,'01 · Research','User insight','' ],[.27,.08,'02 · AI Agent','Claude · GPT','mag'],[.52,.6,'03 · Design','Figma system',''],[.78,.12,'04 · Ship','Automated QA','amb']];
+  const pts=P.map(p=>[p[0]*w+40,p[1]*h+16]);
+  let d=`M${pts[0][0]},${pts[0][1]}`;for(let i=1;i<pts.length;i++){const a=pts[i-1],b=pts[i],mx=(a[0]+b[0])/2;d+=` C${mx},${a[1]} ${mx},${b[1]} ${b[0]},${b[1]}`}
+  return `<div class="pipe" style="left:${x}px;top:${y}px;width:${w}px;height:${h}px">
+  <svg width="${w}" height="${h}"><defs><linearGradient id="g" x1="0" x2="1"><stop offset="0" stop-color="#41d8ff"/><stop offset=".5" stop-color="#ff3fd8"/><stop offset="1" stop-color="#ffb547"/></linearGradient>
+  <filter id="gl"><feGaussianBlur stdDeviation="2.5"/></filter></defs>
+  <path d="${d}" stroke="url(#g)" stroke-width="5" fill="none" opacity=".5" filter="url(#gl)"/>
+  <path d="${d}" stroke="url(#g)" stroke-width="1.4" fill="none" stroke-dasharray="5 4"/></svg>
+  ${P.map(p=>node(p[0]*w,p[1]*h,p[2],p[3],p[4])).join('')}
+  ${[[.14,.4],[.4,.36],[.65,.38]].map(q=>`<div class="dot" style="left:${q[0]*w+37}px;top:${q[1]*h+13}px"></div>`).join('')}
+  </div>`;
+};
+
+const S=document.getElementById('s');
+if(v==='be'){
+  S.innerHTML=base+
+  shard(250,40,26,40,8)+shard(880,150,14,20,-10)+
+  `<div class="copy" style="left:330px;top:38px;width:560px">
+     <div class="kick"><i></i>Portfolio 2027 · AI-powered automation</div>
+     <h1 style="font-size:50px">SAIKIRAN JENNAY</h1>
+     <div class="sub" style="font-size:13px"><em>AI-Powered UX Designer</em> · Senior Product &amp; UX/UI · 7 yrs · Hyderabad</div>
+     ${chips(['Agentic workflows','AI chatbot UX','Claude','Figma','Design systems','WCAG 2.2 AAA','Magnific'])}
+   </div>`+
+  pipeline(920,46,300,110)+
+  cube(1318,54,62,'AI')+
+  orb(1440,44,58)+
+  shard(1545,30,22,34,12)+shard(1395,140,16,22,-6)+
+  `<div class="url" style="position:absolute;right:28px;bottom:12px">jennaysaikiran.github.io · <b>open to 2027 roles</b></div>`+end;
+}else{
+  S.innerHTML=base+
+  orb(70,22,46)+cube(150,40,40,'AI')+shard(30,92,16,24,8)+shard(214,20,14,20,-8)+
+  `<div class="copy" style="left:290px;top:22px;width:480px">
+     <div class="kick"><i></i>AI-powered automation · UX</div>
+     <h1 style="font-size:40px">SAIKIRAN JENNAY</h1>
+     <div class="sub" style="font-size:11.5px"><em>AI-Powered UX Designer</em> · Senior Product &amp; UX/UI · 7 yrs</div>
+     ${chips(['Agentic workflows','AI chatbot UX','Claude','Figma','Design systems','WCAG 2.2 AAA'])}
+   </div>`+
+  `<div class="url" style="position:absolute;right:20px;bottom:12px">jennaysaikiran.github.io · <b>open to 2027 roles</b></div>`+end;
+}
+</script>
+</body></html>
