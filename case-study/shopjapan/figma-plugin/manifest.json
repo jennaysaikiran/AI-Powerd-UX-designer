@@ -1,0 +1,9 @@
+{
+  "name": "casestudy2027 builder (ShopJapan SJ Life)",
+  "id": "casestudy2027-shopjapan-builder",
+  "api": "1.0.0",
+  "main": "code.js",
+  "editorType": ["figma"],
+  "documentAccess": "dynamic-page",
+  "networkAccess": { "allowedDomains": ["none"] }
+}
