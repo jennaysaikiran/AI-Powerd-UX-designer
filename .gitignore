@@ -2,4 +2,5 @@
 # (GitHub rejects files over 100 MB)
 assets/video/*
 !assets/video/hero.mp4
+!assets/video/films/
 .claude/

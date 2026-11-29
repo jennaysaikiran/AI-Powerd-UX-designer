@@ -43,7 +43,13 @@
 
   /* ---------- projects ---------- */
   const IMG = 'assets/img/projects/';
+  const FILM = (t, k, id, d, tags) => ({ t, k, cat: "Motion", yr: "2026", img: "../films/" + id + ".jpg", video: "assets/video/films/" + id + ".mp4", role: "Concept · Script · Storyboard · Motion · Sound", d: d + " Original 60-second concept film: the product, data and people are fictional.", tags });
   const PROJECTS = [
+    FILM("Relayo", "SaaS film · AI workflow automation", "relayo", "Type a sentence, get a running workflow. A light, playful launch film built around a live node-graph UI demo.", ["Motion design", "UI animation", "Storyboard"]),
+    FILM("Tallix", "SaaS film · AI finance copilot", "tallix", "Month-end close in hours, not weeks. A dark, confident product launch with reconciliation, forecasting and an ask-your-ledger chat.", ["Product launch", "Data viz", "Kinetic type"]),
+    FILM("Polymind", "SaaS film · Multi-model AI workspace", "polymind", "One prompt, three models, side by side. A promo film that makes comparing AI models visible.", ["AI product", "UI animation", "Sound design"]),
+    FILM("Helixa", "SaaS film · Life-science intelligence", "helixa", "From a plain-language search to an expert network to live alerts, in a calm clinical style.", ["Healthcare", "Explainer", "Storyboard"]),
+    FILM("Pulsera", "SaaS film · Pharma commercial analytics", "pulsera", "Real-time prescribing shifts on a live territory map, an AI forecast and a next best action for every rep.", ["Healthcare", "Data viz", "Explainer"]),
     { t: 'LIS Enterprise', k: 'Lab Information System', cat: 'Healthcare', yr: '2025–26', img: 'lis.jpg', cs: 'case-study/lims/', role: 'Sr. UX/UI Designer · Tekreant', d: 'B2B lab information system with a client portal and admin control panel: sample tracking, data entry, reporting and payments. Designed for data clarity and lower cognitive load, with HIPAA privacy-by-design and role-based access.', tags: ['HIPAA', 'Dashboards', 'Design system', 'B2B'] },
     { t: 'Mr Yoda', k: 'Healthcare AI eCommerce', cat: 'AI', yr: '2025', img: 'mryoda.jpg', url: 'https://www.mryoda.com/', role: 'Sr. UX/UI Designer · Tekreant', d: 'iOS and Android app combining an AI chatbot with medicine ordering. Conversational flows guide users from symptoms to checkout across multiple touchpoints.', tags: ['Chatbot UX', 'Mobile', 'eCommerce', 'B2C'] },
     { t: 'T2X Accelerator', k: 'AI-driven SaaS migration', cat: 'AI', yr: '2024–25', img: 'dataskate.jpg', url: 'https://dataskate.ai/', role: 'UI/UX Designer · DataSkate', d: 'Simplified legacy-to-modern data migration for enterprise clients: data-heavy flows, automation sequences and error-reducing UI that significantly improved task success.', tags: ['Enterprise', 'Automation', 'Data UX'] },
@@ -58,7 +64,7 @@
     { t: 'Testgo', k: 'Website & application', cat: 'Enterprise', yr: '2024', img: 'testgo.jpg', url: 'https://www.testgo.com/', role: 'UX/UI Designer', d: 'Marketing website and application UI for a testing platform, from landing pages to in-product flows.', tags: ['Web', 'SaaS', 'Landing pages'] },
     { t: 'Projam', k: 'Brand & web experience', cat: 'Mobile', yr: '2024', img: 'projam.jpg', url: 'https://projam.in/', role: 'UX/UI Designer', d: 'Responsive web experience with a bold visual system and clear service structure.', tags: ['Web', 'Visual design'] },
   ];
-  const CATS = ['All', 'AI', 'Healthcare', 'Enterprise', 'Mobile'];
+  const CATS = ['All', 'Motion', 'AI', 'Healthcare', 'Enterprise', 'Mobile'];
 
   /* ---------- build: titles into letters ---------- */
   $$('.word').forEach((w) => {
@@ -160,7 +166,7 @@
   const reel = $('#reel'), filters = $('#filters');
   PROJECTS.forEach((p, i) => {
     const b = document.createElement('button');
-    b.className = 'card'; b.dataset.cat = p.cat; b.style.setProperty('--i', i);
+    b.className = p.video ? 'card film-card' : 'card'; b.dataset.cat = p.cat; b.style.setProperty('--i', i);
     b.innerHTML = `<div class="cimg">${p.img ? `<img src="${IMG + p.img}" alt="" loading="lazy">` : `<div class="gen">${p.gen}</div>`}</div>
       <div class="cbody"><p class="label">${p.cat} · ${p.yr}</p><h4>${p.t}</h4><p>${p.k}</p></div>`;
     b.setAttribute('aria-label', `${p.t}, ${p.k}. Open details`);
@@ -193,7 +199,8 @@
   let lastFocus = null;
   function openModal(p) {
     lastFocus = document.activeElement;
-    $('#mImg').innerHTML = p.img ? `<img src="${IMG + p.img}" alt="${p.t} screens">` : `<div class="gen" style="min-height:260px">${p.gen}</div>`;
+    $('#mImg').innerHTML = p.video ? `<video src="${p.video}" poster="${IMG + p.img}" controls autoplay playsinline preload="metadata"></video>` : p.img ? `<img src="${IMG + p.img}" alt="${p.t} screens">` : `<div class="gen" style="min-height:260px">${p.gen}</div>`;
+    $('.mbox', modal).classList.toggle('has-video', !!p.video);
     $('#mTag').textContent = `${p.cat} · ${p.yr}`;
     $('#mTitle').textContent = p.t;
     $('#mDesc').textContent = p.d;
@@ -204,7 +211,7 @@
     modal.classList.add('open');
     setTimeout(() => $('#mClose').focus(), 50);
   }
-  function closeModal() { if (!modal.classList.contains('open')) return; modal.classList.remove('open'); if (lastFocus) lastFocus.focus(); }
+  function closeModal() { if (!modal.classList.contains('open')) return; modal.classList.remove('open'); const v = $('#mImg video'); if (v) { v.pause(); v.removeAttribute('src'); v.load(); } if (lastFocus) lastFocus.focus(); }
   $('#mClose').addEventListener('click', closeModal);
   modal.addEventListener('click', (e) => { if (e.target === modal) closeModal(); });
 
