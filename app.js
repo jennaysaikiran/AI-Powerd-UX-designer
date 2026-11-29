@@ -229,7 +229,7 @@
     p.addEventListener('scroll', () => { touchHoldUntil = performance.now() + 9000; }, { passive: true, capture: true });
   });
 
-  const tcNow = $('#tcNow'), pauseBtn = $('#pauseBtn'), chLabel = $('#chLabel'), holdLabel = $('#holdLabel'), hint = $('#hint');
+  const tcNow = $('#tcNow'), tcDur = $('#tcDur'), pauseBtn = $('#pauseBtn'), chLabel = $('#chLabel'), holdLabel = $('#holdLabel'), hint = $('#hint');
   const navBtns = $$('.nav [data-ch]'), menuBtns = $$('.menu [data-ch]');
   let cur = -1, last = performance.now();
 
@@ -246,9 +246,15 @@
     const info = processInfo(t);
     Film.render(t, CH, DUR, info);
 
-    tcNow.textContent = mmss(t);
     const k = chapterAt(t);
     syncHero(k, run);
+    // the counter follows the hero film on the first screen, then the chapters on their own clock
+    const filmMode = hvReady && k === 0;
+    const base = filmMode || !hvReady ? 0 : CH[1].t;
+    tcNow.textContent = mmss(t - base);
+    const durText = mmss(filmMode ? ends[0] : DUR - base);
+    if (tcDur.textContent !== durText) tcDur.textContent = durText;
+    bar.classList.toggle('film', filmMode);
     if (k !== cur) {
       cur = k;
       navBtns.forEach((b) => b.classList.toggle('on', +b.dataset.ch === k));
