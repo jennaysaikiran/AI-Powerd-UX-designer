@@ -70,59 +70,84 @@ function para(parent, str) { parent.appendChild(T(str, 19, 'Regular', '#C3CEDD',
 const hero = AL('VERTICAL', { name: 'Hero', itemSpacing: 28, paddingLeft: PAD, paddingRight: PAD, paddingTop: 140, paddingBottom: 120 });
 hero.fills = [{ type: 'GRADIENT_LINEAR', gradientTransform: [[0, 1, 0], [-1, 0, 1]], gradientStops: [{ position: 0, color: { r: .04, g: .12, b: .24, a: 1 } }, { position: 1, color: { r: .016, g: .027, b: .05, a: 1 } }] }];
 root.appendChild(hero); hero.layoutSizingHorizontal = 'FILL';
-hero.appendChild(T('CASE STUDY 2027 · EDTECH · B2B SAAS · MULTI-TENANT', 15, 'Semi Bold', '#41D8FF'));
+hero.appendChild(T('CASE STUDY 2027 · EDTECH · B2B SAAS · MOTIVITY LABS', 15, 'Semi Bold', '#41D8FF'));
 hero.appendChild(T('Motivity LMS', 120, 'Bold', '#EEF3FA'));
 hero.appendChild(T('Every tenant, every role.', 56, 'Medium', '#41D8FF'));
-hero.appendChild(T('A multi-tenant Learning Management System where each client organisation gets its own space: learners, teams, course catalogue and reports. I designed it end to end, from research and information architecture through user flows to high-fidelity screens, for four roles: Learner, Admin, Skill-Master and Content Authoriser.', 22, 'Regular', '#C3CEDD', 1100));
-cards(hero, [['Role', 'UX/UI Product Designer', 'End-to-end owner'], ['Platform', 'Responsive web', 'MUI · blue theme · mobile-ready'], ['Scope', '4 role modules', 'Auth · reports · design system'], ['Deliverables', 'Research → Hi-fi', 'IA · flows · low-fi · hi-fi · style guide']], 4);
+hero.appendChild(T('A multi-tenant Learning Management System for Motivity Labs. Each client organisation gets its own space for compliance policies, skills training, teams and reports. I designed it end to end for four roles, from research and IA through user flows to hi-fi screens: Learner, Admin, Skill-Master and Content Authoriser.', 22, 'Regular', '#C3CEDD', 1100));
+cards(hero, [['Role', 'UX/UI Product Designer', 'End-to-end owner'], ['Platform', 'Responsive web', 'MUI · blue theme'], ['Scope', '4 role modules', '35+ hi-fi screens'], ['Deliverables', 'Research → Hi-fi', 'IA · flows · low-fi · hi-fi · prototype · style guide']], 4);
 
 // 00 TLDR
-let s = section('00', 'TL;DR', 'From a course list to a learning journey for every role.', '#070D18');
-cards(s, [['4 roles', 'One login, scoped UI', 'Learner, Admin, Skill-Master and Content Authoriser each see only their modules.'], ['8 areas', 'Learner navigation', 'Overview, Social Feed, Team Learning, Recommendations, Certificates, Categories, Reports, Settings.'], ['2 paths', 'Internal SSO + external email', 'Employees and outside learners land in the same tenant.'], ['11 reports', 'One report hub', 'Completion, login, leaderboard, assessments, journeys, plus a scheduler.']], 4, '#FFB547');
+let s = section('00', 'TL;DR', 'One platform where policies get read, skills get built and progress gets seen.', '#070D18');
+cards(s, [['4 roles', 'One shell, four sidebars', 'Learner, Admin, Skill-Master and Content Authoriser.'], ['8 tiles', 'Learner Overview', 'Enrolled, teams, posts, content, rank, analytics, certificates, in progress.'], ['5 rules', 'Journey assignment', 'All together, in order, flexible, rigid, drip.'], ['4 channels', 'Admin notifications', 'Email, In-App & Push, SMS, WhatsApp.']], 4, '#FFB547');
 
 // 01 CONTEXT
-s = section('01', 'Business context', 'Companies wanted to grow skills, not just host videos.');
-para(s, 'Motivity sells one learning platform to many client organisations. Each organisation is a tenant with its own users, teams, branding, catalogue and reports. The first version was a course list with a progress bar: learners watched one video and never came back, and L&D managers could not prove training changed anything.');
-cards(s, [['Goal 01 · Engagement', 'Make learners come back', 'Journey, gamification, social feed and team rankings.'], ['Goal 02 · Scale', 'Onboard a client fast', 'Tenant setup, user import, roles, shared catalogue.'], ['Goal 03 · Proof', 'Show learning outcomes', 'Report hub with scheduling and export.'], ['Goal 04 · Content', 'Publish quality courses', 'Authoring plus a review gate before publish.']], 4);
+s = section('01', 'Business context', 'Compliance training nobody finished, skills training nobody could track.');
+para(s, 'Client companies had to roll out mandatory policies (ISMS, QMS, HIPAA, variable pay, car lease) and grow skills like UI/UX, SQL, HR and code testing. Policies went out as PDFs by email, courses lived in separate tools, and managers had no single view of who had done what.');
+cards(s, [['Goal 01 · Completion', 'Get policies done', 'My Journey checklist on the Overview.'], ['Goal 02 · Engagement', 'Make learning social', 'Social Feed, Team Learning, badges, AI Points.'], ['Goal 03 · Quality', 'Review before publish', 'Skill-Masters create, Authorisers approve.'], ['Goal 04 · Proof', 'Report on everything', 'By learner, skill, module and journey.']], 4);
 
 // 02 PROCESS
 s = section('02', 'Process · research to design', 'Double diamond, mapped to the Figma pages.', '#070D18');
-cards(s, [['01 · Discover', 'Research', 'Stakeholder and learner interviews, LMS benchmark.'], ['02 · Define', 'Synthesis', 'Personas per role, problem statements, HMWs, metrics.'], ['03 · Structure', 'IA & flows', 'Role sitemap and learner flow map (Style Guide=flow).'], ['04 · Develop', 'Low-fi', 'LowFi, UI Layouts – Draft, High and low level designs.'], ['05 · Deliver', 'Hi-fi & system', 'Final Hifi – Layouts per module, style guide.'], ['06 · Validate', 'Test & iterate', 'Usability sessions, then the Modified elements round.']], 3);
+cards(s, [['01 · Discover', 'Research', 'Stakeholder and user interviews, LMS benchmark.'], ['02 · Define', 'Synthesis', 'Four role personas, problems, HMWs.'], ['03 · Structure', 'IA & flows', 'Role sitemap and flow map (Style Guide=flow).'], ['04 · Develop', 'Low-fi', 'LowFi, UI Layouts – Draft, High and low level designs.'], ['05 · Deliver', 'Hi-fi & prototype', 'Four module sections on Final Hifi – Layouts.'], ['06 · Iterate', 'Refine', 'Feedback rounds captured as Modified elements.']], 3);
 
 // 03 BENCHMARK
-s = section('03', 'Benchmark · competitive analysis', 'What the strongest LMS experiences get right.');
-cards(s, [['Coursera · LinkedIn Learning', 'Continue where you left off', '→ Overview opens on My Journey.'], ['LinkedIn Learning · Udemy Business', 'Personalised recommendations', '→ Recommendations from skills, likes, trends.'], ['Duolingo · 360Learning', 'Gamification & leaderboards', '→ Learner score + friendly team ranking.'], ['360Learning · Workplace', 'Peer learning', '→ Social Feed: post, edit, react.'], ['Coursera · Skillshop', 'Certificates as proof', '→ Earned + recommended certifications.'], ['Docebo · Degreed', 'Skills taxonomy', '→ Categories by functional skills & digital tools.'], ['Docebo · TalentLMS', 'Report hub & scheduler', '→ Reports & Analytics with scheduling.'], ['TalentLMS · Docebo', 'Tenant-aware admin', '→ Tenant always visible in Admin.']], 4, '#3DDC97');
-cards(s, [['Gap we owned', 'Team learning', 'Teams are first-class: lists, rankings, shared courses.'], ['Gap we owned', 'One login, many roles', 'One interface scoped by role, not separate apps.'], ['Gap we owned', 'Content governance', 'A Content Authoriser reviews courses before learners see them.']], 3, '#FFB547');
+s = section('03', 'Benchmark · competitive analysis', 'What strong LMS products do, and where it shows up in Motivity.');
+cards(s, [['Coursera · LinkedIn Learning', 'Resume where you left off', '→ Overview: My Journey + Let’s start learning'], ['LinkedIn Learning · Udemy Business', 'Recommendations', '→ Top Recommendations · Recommended Certification Courses'], ['Duolingo · 360Learning', 'Points, badges, leaderboard', '→ AI Points · podium · Badges · Gamifications'], ['360Learning · Workplace', 'Social learning', '→ Social Feed · Team Learning'], ['Docebo · Degreed', 'Learning paths', '→ Journeys: configure, sequence, audience, analytics'], ['Docebo · Degreed', 'Skills taxonomy', '→ Skill Families → Skills → Modules'], ['Enterprise CMS', 'Content approval', '→ Content Review: Approve / Reject'], ['Docebo · TalentLMS', 'Report hub', '→ Admin Reports (6 views)']], 4, '#3DDC97');
 
 // 04 PROBLEM
-s = section('04', 'The problem', 'Learners drifted away, admins flew blind, content went stale.', '#070D18');
-cards(s, [['Learner', 'No reason to return', 'Flat course list, no progress across courses, learning felt lonely.'], ['Admin', 'No proof of impact', 'Manual spreadsheet reports, no view of lagging teams, slow user setup.'], ['Skill-Master', 'Skills not linked to courses', 'Loose tags, no skill → category → course structure.'], ['Content Authoriser', 'No review step', 'Courses went live unchecked; no draft / review / published status.']], 4, '#FF6B6B');
-s.appendChild(T('“I can tell you how many people logged in. I can’t tell you if anyone got better at their job.”  — L&D manager', 26, 'Medium', '#EEF3FA', IN));
+s = section('04', 'The problem', 'Four roles, four broken jobs.', '#070D18');
+cards(s, [['Learner', '“What do I still owe?”', 'Policies scattered across email, no view of progress, tests and certificates elsewhere.'], ['Admin', '“Who has done what?”', 'Manual users and permissions, no engagement levers, spreadsheet reports.'], ['Skill-Master', '“How do I structure this?”', 'No skill families, no learning paths, no enrolment control.'], ['Content Authoriser', '“Was this checked?”', 'No review queue, no approval record.']], 4, '#FF6B6B');
 
 // 05 RESEARCH
-s = section('05', 'Research · personas · insights', 'Four roles, four very different days.');
-cards(s, [['Learner · Arjun', 'Learns on breaks', 'Needs: resume fast, see progress, earn certificates. Pain: too many courses, no guidance.'], ['Admin · Meera', 'L&D manager, 800 learners', 'Needs: add users and teams, assign, schedule reports. Pain: manual exports.'], ['Skill-Master · Ravi', 'Owns a skill area', 'Needs: organise skills, build courses. Pain: scattered content.'], ['Content Authoriser · Sana', 'Quality reviewer', 'Needs: review queue, approve or send back. Pain: no status or history.']], 4, '#A78BFA');
-cards(s, [['Insight 1', 'Learners return for progress, not content', 'HMW show “my journey” and the next step first?'], ['Insight 2', 'Peers motivate more than reminders', 'HMW make team learning visible without shaming anyone?'], ['Insight 3', 'Admins rebuild the same report monthly', 'HMW let them save and schedule reports?'], ['Insight 4', 'Each tenant thinks it is the only customer', 'HMW keep tenant scope obvious in one product?']], 4);
+s = section('05', 'Research · personas · insights', 'Designing for four very different days.');
+cards(s, [['Learner · John', 'UI/UX designer', 'Needs to finish policies, build skills, see rank and certificates.'], ['Admin · Meera', 'L&D lead', 'Needs to add users, set permissions, reward activity, report up.'], ['Skill-Master · Ravi', 'Subject expert', 'Needs to build courses and journeys and control enrolment.'], ['Content Authoriser · Sana', 'Quality reviewer', 'Needs a queue, quick preview, approve or reject.']], 4, '#A78BFA');
+cards(s, [['Insight 1', 'Learners act on a to-do list', '→ My Journey first on the Overview.'], ['Insight 2', 'Recognition drives return visits', '→ AI Points, badges, podium, Social Feed.'], ['Insight 3', 'Experts think in paths', '→ Journeys with assignment rules.'], ['Insight 4', 'Admins need levers', '→ Gamification rules + multi-channel notifications.']], 4);
 
 // 06 IA
-s = section('06', 'Information architecture', 'Tenant → sign-in → role → module.', '#070D18');
-para(s, 'Every session resolves the tenant and the role first. Internal employees use company SSO and external learners use email; both reach Authentication Success and land in the modules their role allows.');
-cards(s, [['Learner', '8 areas', 'Overview · Social Feed · Team Learning · Recommendations · Certificates · Categories · Reports · Settings'], ['Admin', 'Tenant control', 'Overview · Users & teams · Team creation · Course catalogue · Assignment · Reports & analytics · Settings'], ['Skill-Master', 'Build', 'Skills & categories · Course catalogue · Add course · Modules & lessons · Quizzes · Submit for review'], ['Content Authoriser', 'Govern', 'Review queue · Course preview · Approve / send back · Comments & history · Published content']], 4);
-cards(s, [['Overview', 'Dashboard', 'Analytics, My Journey, gamification, new & top courses, profile, calendar, notifications'], ['Recommendations', 'Discover', 'Recent search, liked topics, trending, newly added'], ['Team Learning', 'Together', 'All teams, team list by ranking, team courses'], ['Reports', 'Measure', 'Login frequency, completion ratio, leaderboard, quiz, journeys, graded assessment, scheduler, report hub, progress']], 4, '#FFB547');
+s = section('06', 'Information architecture', 'Tenant → sign-in → role → sidebar.', '#070D18');
+para(s, 'Every role shares one shell (logo, sidebar, search, calendar, notifications, profile). Only the sidebar items change by role.');
+cards(s, [['Learner', 'Sidebar', 'Overview · Social Feed · Team Learning · Course Catalog · Achievements · Reports & Analytics · Settings'], ['Admin', 'Sidebar', 'Dashboard · Social Feed · User Permissions · Gamifications · Teams · Skill Category · Survey · Reports · Settings'], ['Skill-Master', 'Sidebar', 'Dashboard · Social Feed · Courses · Teams · Skill Category · Journeys · Certificates · Settings'], ['Content Authoriser', 'Sidebar', 'Overview · Content Review · learner areas · Settings']], 4);
 
-// 07 FLOWS
-s = section('07', 'Screen-wise user flows', 'Every role, screen by screen.');
+// 07 SCREEN INVENTORY
+s = section('07', 'Screen inventory · from Figma', 'Every screen, by module.');
+const inv = [
+  ['Learner', '#41D8FF', [['Overview', '8 stat tiles · My Journey · Let’s start learning · New Courses · Top Recommendations · profile, AI Points, podium, leaderboard'], ['Social Feed', 'Start a post · certificate posts · like, comment, share'], ['Team Learning', 'All Teams · Created by me · Created by Others · Join Team'], ['Team detail', 'Team List · Courses · Invite Users'], ['Course Catalog', 'Explore Modules · Enrolled Modules · category filter'], ['Module detail', 'Micro Learning Module · Description · Enroll Now'], ['Course player', 'Video · Welcome · Sequence · Tags · Related videos'], ['Test', '15 questions · numbered navigator'], ['Score card', 'PASSED 80% · Right / Wrong / Unanswered'], ['Achievements', 'Certifications · Badges · recommended courses'], ['Reports & Analytics', 'Enrolled · Completed · In Progress · Not Started']]],
+  ['Admin', '#3DDC97', [['Overview', 'Tiles · Active Users · Timeline · Platform Usage · Top Skills · Completion Ratio'], ['User administration', 'User list · Permissions · edit, delete'], ['Add user', 'Employee ID, name, email, role'], ['Gamifications', 'Leaderboard Points · rules with points'], ['Team Learning', 'Teams, members, courses'], ['Survey', 'Survey list · Add Survey'], ['Reports', 'Dashboard · Learner Attributes · Skill Category · Learner · Module · Journeys'], ['Settings', 'Email · In-App & Push · SMS · WhatsApp · Logo & Name · Announcements']]],
+  ['Skill-Master', '#FFB547', [['Dashboard', 'Course table · status toggles · Add New Course'], ['Add Course', 'Details · YouTube, Video, Document, PDF, Web link, quizzes'], ['Content Flow', 'Sections and lessons in order'], ['Course Settings', 'Enrolment · social learning · e-signature · audience · tags · due dates'], ['Audience & Analytics', 'Completion per learner and activity'], ['Skill Families', 'Family cards · Add New Skill Family'], ['Skills', 'Modules · User Management · Analytics · Social Feed'], ['Journeys', 'Configure · Sequence · Audience · Analytics'], ['Add New Module', 'Name, description, thumbnail']]],
+  ['Content Authoriser', '#A78BFA', [['Overview', 'Pending Reviews 16 · Completed Reviews 142 · review table'], ['Content Review', 'Course overview · content items with Preview · comments · Approve / Reject']]]
+];
+const invRow = AL('HORIZONTAL', { itemSpacing: 20, name: 'inventory' });
+invRow.layoutWrap = 'WRAP'; invRow.counterAxisSpacing = 20;
+s.appendChild(invRow); invRow.layoutSizingHorizontal = 'FILL';
+const iw = Math.floor((IN - 20) / 2);
+for (const [mod, col, list] of inv) {
+  const c = AL('VERTICAL', { itemSpacing: 12, paddingLeft: 28, paddingRight: 28, paddingTop: 28, paddingBottom: 28 });
+  c.fills = fill('#0A1424'); c.strokes = fill('#16304D'); c.cornerRadius = 14;
+  invRow.appendChild(c); c.counterAxisSizingMode = 'FIXED'; c.resize(iw, 10); c.primaryAxisSizingMode = 'AUTO';
+  c.appendChild(T(mod + ' · ' + list.length + ' screens', 24, 'Bold', col));
+  list.forEach(([n, d], i) => {
+    const r = AL('HORIZONTAL', { itemSpacing: 12 }); c.appendChild(r);
+    r.appendChild(T(String(i + 1).padStart(2, '0'), 12, 'Semi Bold', '#41D8FF'));
+    const tc = AL('VERTICAL', { itemSpacing: 2 }); r.appendChild(tc);
+    tc.appendChild(T(n, 16, 'Semi Bold', '#EEF3FA'));
+    tc.appendChild(T(d, 13, 'Regular', '#AAB6C8', iw - 100));
+  });
+}
+
+// 08 FLOWS
+s = section('08', 'Screen-wise user flows', 'Each role’s job, screen by screen.', '#070D18');
 const flows = [
-  ['Flow A · All roles', 'Sign in and land in the right tenant', '#FFB547', [['Login', 'Tenant branding; SSO or email'], ['?Internal or external', 'Pick sign-in path'], ['SSO / email verify', 'Identity provider or code'], ['?Resolve tenant + role', 'Authentication success'], ['First-time profile', 'Team, interests'], ['Role home', 'Module per role']]],
-  ['Flow B · Learner', 'Find a course, learn, earn a certificate', '#41D8FF', [['Overview', 'My Journey, score'], ['Recommendations', 'Trending, new, liked'], ['Categories', 'Skills & tools'], ['Course details', 'Outcomes, enrol'], ['Lesson player', 'Progress saved'], ['?Quiz passed', 'Fail → review, retry'], ['Course complete', 'Points, badge, share'], ['Certificates', 'Download, next one']]],
-  ['Flow C · Learner', 'Learn with the team', '#41D8FF', [['Overview', '“Team moved to #3”'], ['Team Learning', 'Teams ranked'], ['Team detail', 'Members, progress'], ['Join team course', 'Enrol together'], ['Social Feed', 'Post, react, comment'], ['Calendar', 'Sessions, deadlines']]],
-  ['Flow D · Admin', 'Create teams, assign learning, report results', '#3DDC97', [['Admin overview', 'Teams behind schedule'], ['Users', 'Invite / bulk import'], ['Team creation', 'Name, lead, members'], ['Course catalogue', 'Filter by skill'], ['Assign courses', 'Due dates, reminders'], ['Reports & analytics', 'Report hub'], ['?Save & schedule', 'Monthly to leadership'], ['Export / share', 'PDF, CSV, link']]],
-  ['Flow E · Skill-Master', 'Build a course for a skill', '#FFB547', [['Skill-Master home', 'My skills & courses'], ['Category', 'Pick or create'], ['Add course', 'Title, outcomes, tags'], ['Modules & lessons', 'Upload, reorder'], ['Quiz builder', 'Pass mark, grading'], ['Preview', 'As a learner sees it'], ['Submit for review', 'Status: In review']]],
-  ['Flow F · Content Authoriser', 'Review and publish', '#A78BFA', [['Review queue', 'Sorted by date'], ['Course preview', 'Lessons, quiz, metadata'], ['Checklist & comments', 'Inline notes'], ['?Approve or send back', 'Back → Skill-Master'], ['Publish', 'Choose audience'], ['Learners notified', 'Appears in Newly added']]]
+  ['Flow A · All roles', 'Sign in and land on the role home', '#FFB547', [['Login', 'Motivity Labs login'], ['?SSO or email', 'Internal vs external'], ['Verify', 'Credentials or SSO'], ['?Tenant + role', 'Authentication success'], ['Role home', 'Overview per role']]],
+  ['Flow B · Learner', 'Enrol, learn, pass the test, earn a certificate', '#41D8FF', [['Overview', 'My Journey'], ['Course Catalog', 'Explore Modules'], ['Module detail', 'Enroll Now'], ['Course player', 'Video + sequence'], ['Test', '15 questions'], ['?Passed', '80% · 8 right'], ['Achievements', 'Certificate added'], ['Social Feed', 'Certificate post']]],
+  ['Flow C · Learner', 'Learn with a team', '#41D8FF', [['Overview', 'Teams: 02'], ['Team Learning', 'All Teams'], ['Join Team', 'UI/UX, HR, SQL'], ['Team detail', 'Team List + Courses'], ['Course player', 'Team course'], ['Badges', 'Rank, AI Points']]],
+  ['Flow D · Skill-Master', 'Create and configure a course', '#FFB547', [['Dashboard', 'Add New Course'], ['Add Course', 'Details + content'], ['Content Flow', 'Order lessons'], ['Settings', 'Enrolment, audience'], ['?Submit', 'To Authoriser'], ['Audience & Analytics', 'Completion']]],
+  ['Flow E · Skill-Master', 'Build a learning journey', '#FFB547', [['Journeys', 'Journey cards'], ['Add New Journey', 'Details'], ['?Assignment rule', 'All · order · flexible · rigid · drip'], ['Sequence', 'Order modules'], ['Audience', 'Pick learners'], ['Analytics', 'Channel, journey, learner']]],
+  ['Flow F · Skill-Master', 'Organise skills', '#FFB547', [['Skill Families', 'Family cards'], ['Add Skill Family', 'Name, thumbnail'], ['Courses', 'Inside the skill'], ['Skills · Modules', 'Modules list'], ['Skills · Analytics', 'Engagement, time']]],
+  ['Flow G · Content Authoriser', 'Review and approve content', '#A78BFA', [['Overview', 'Pending 16'], ['Review queue', 'Pending / Approved / Rejected'], ['Content Review', 'Overview + items'], ['Preview items', 'PDF, video, link'], ['?Decision', 'Approve or Reject'], ['Published', 'In Course Catalog']]],
+  ['Flow H · Admin', 'Run the tenant', '#3DDC97', [['Overview', 'Active users'], ['User admin', 'List · Permissions'], ['Add user', 'ID, name, email'], ['Gamifications', 'Points per action'], ['Survey', 'Create, track'], ['Reports', '6 report views'], ['Settings', 'Notifications, branding']]]
 ];
 flows.forEach(([tag, title, col, steps], fi) => {
   const box = AL('VERTICAL', { name: tag, itemSpacing: 22, paddingLeft: 32, paddingRight: 32, paddingTop: 32, paddingBottom: 32 });
-  box.fills = fill('#070D18'); box.strokes = fill('#16304D'); box.cornerRadius = 16;
+  box.fills = fill('#04070D'); box.strokes = fill('#16304D'); box.cornerRadius = 16;
   s.appendChild(box); box.layoutSizingHorizontal = 'FILL';
   const hd = AL('HORIZONTAL', { itemSpacing: 16, counterAxisAlignItems: 'CENTER' });
   box.appendChild(hd);
@@ -151,25 +176,25 @@ flows.forEach(([tag, title, col, steps], fi) => {
   });
 });
 
-// 08 DECISIONS
-s = section('08', 'Design decisions', 'Six calls that shaped the product.', '#070D18');
-cards(s, [['Decision 01', 'One app, role-scoped navigation', 'Why: separate apps confused people with two roles. Trade-off: permissions designed per screen.'], ['Decision 02', 'Journey-first dashboard', 'Why: people return for progress. Trade-off: less room for promoted content.'], ['Decision 03', 'Friendly gamification', 'Why: public individual ranks discouraged people. Teams compete; individual rank is private.'], ['Decision 04', 'Two sign-in paths, one destination', 'Why: clients train partners too. Trade-off: tenant picker for shared emails.'], ['Decision 05', 'Report hub with scheduler', 'Why: same report rebuilt monthly. Trade-off: custom builder postponed.'], ['Decision 06', 'Review gate before publish', 'Why: outdated content risk. Trade-off: slower, so a minor-edit fast lane.']], 3, '#3DDC97');
+// 09 DECISIONS
+s = section('09', 'Design decisions', 'Six calls that shaped the product.');
+cards(s, [['Decision 01', 'My Journey first', 'Assigned policies as a checklist above any catalogue content. Trade-off: recommendations moved down.'], ['Decision 02', 'Eight colour-coded stat tiles', 'Progress across everything at a glance. Wraps to two per row on small widths.'], ['Decision 03', 'Navigator + instant score card', '15 questions with jump bubbles; Right / Wrong / Unanswered and review one-by-one.'], ['Decision 04', 'Journeys with five rules', 'All together, in order, flexible, rigid, drip, each explained in one line.'], ['Decision 05', 'Separate Content Authoriser', 'Queue, preview every item, comment, Approve / Reject. Slower, but trusted.'], ['Decision 06', 'Tunable gamification + notifications', 'Points per action; Email, In-App & Push, SMS, WhatsApp, with defaults per tenant.']], 3, '#3DDC97');
 
-// 09 SYSTEM
-s = section('09', 'Design system', 'Blue for trust, orange for momentum.');
+// 10 SYSTEM
+s = section('10', 'Design system', 'Blue for trust, orange for Motivity.', '#070D18');
 const sw = AL('HORIZONTAL', { itemSpacing: 16 }); s.appendChild(sw);
-for (const [h, n] of [['#1D5BD8', 'Primary blue'], ['#FF8A1F', 'Orange accent'], ['#142033', 'Ink'], ['#8190A6', 'Grey'], ['#F4F6FA', 'Surface']]) {
+for (const [h, n] of [['#1D5BD8', 'Primary blue'], ['#F47B20', 'Motivity orange'], ['#E8F0FF', 'Tile blue'], ['#FDEBDD', 'Tile peach'], ['#E6F6EA', 'Tile green'], ['#FBE3EE', 'Tile pink'], ['#142033', 'Ink']]) {
   const c = AL('VERTICAL', { itemSpacing: 8 }); sw.appendChild(c);
-  const r = figma.createRectangle(); r.resize(150, 90); r.cornerRadius = 10; r.fills = fill(h); c.appendChild(r);
+  const r = figma.createRectangle(); r.resize(140, 90); r.cornerRadius = 10; r.fills = fill(h); c.appendChild(r);
   c.appendChild(T(n, 14, 'Semi Bold', '#EEF3FA')); c.appendChild(T(h, 12, 'Regular', '#8592A8'));
 }
-cards(s, [['Typography', 'Clear hierarchy', 'H1 36 · H2 34 · H3 32 · H4 28 · body 18 / 16 / 14 / 12 · Bold, Semibold, Medium, Regular'], ['Components', 'Built on MUI', 'Course tiles, tables, progress rings, status chips, role-scoped sidebar'], ['Iteration', 'Modified elements', 'Refined components after testing, rolled across all modules']], 3);
+cards(s, [['Typography', 'Clear hierarchy', 'H1 36 → H4 28 · body 18 / 16 / 14 / 12 · Bold, Semibold, Medium, Regular'], ['Components', 'Built on MUI', 'Sidebar, stat tile, course card, video player, question navigator, score card, table, tabs, toggle, podium'], ['Iteration', 'Modified elements', 'Refined after feedback across all four modules']], 3);
 
-// 10 IMPACT + 11 REFLECTION
-s = section('10', 'Impact · success metrics', 'What we set out to move.', '#070D18');
-cards(s, [['Metric', 'Weekly active learners', 'per tenant · add measured before → after'], ['Metric', 'Course completion ratio', 'add measured before → after'], ['Metric', 'Admin time to assign', 'create team + assign course'], ['Metric', 'Draft → published', 'days from authoring to live']], 4, '#FFB547');
-s = section('11', 'Reflection', 'What I learned designing for many tenants.');
-cards(s, [['01', 'Roles are the real navigation', 'Designing four role flows first made the IA obvious.'], ['02', 'Motivation is a design problem', 'Progress, peers and recognition beat reminder emails.'], ['03', 'Tenant scope must stay visible', 'Admins must always know which organisation they change.'], ['Next', 'What’s coming', 'Native learner app, AI recommendations from skill gaps, custom report builder.']], 4);
+// 11 IMPACT + 12 REFLECTION
+s = section('11', 'Impact · success metrics', 'What we set out to move.');
+cards(s, [['Metric', 'Policy completion rate', 'My Journey · add before → after'], ['Metric', 'Weekly active learners', 'per tenant · add before → after'], ['Metric', 'First-attempt pass rate', 'Test + score card'], ['Metric', 'Submission → approval', 'days, Content Review']], 4, '#FFB547');
+s = section('12', 'Reflection', 'What I learned designing for many tenants.', '#070D18');
+cards(s, [['01', 'One shell, many roles', 'Same layout, different sidebar.'], ['02', 'To-do beats catalogue', 'Showing what’s owed drove completion.'], ['03', 'Governance is UX', 'A clear review step built trust.'], ['Next', 'What’s coming', 'Native learner app, AI recommendations from skill gaps.']], 4);
 
 figma.viewport.scrollAndZoomIntoView([root]);
 figma.currentPage.selection = [root];
