@@ -44,7 +44,7 @@
   /* ---------- projects ---------- */
   const IMG = 'assets/img/projects/';
   const PROJECTS = [
-    { t: 'LIS Enterprise', k: 'Lab Information System', cat: 'Healthcare', yr: '2025–26', img: 'lis.jpg', role: 'Sr. UX/UI Designer · Tekreant', d: 'B2B lab information system with a client portal and admin control panel: sample tracking, data entry, reporting and payments. Designed for data clarity and lower cognitive load, with HIPAA privacy-by-design and role-based access.', tags: ['HIPAA', 'Dashboards', 'Design system', 'B2B'] },
+    { t: 'LIS Enterprise', k: 'Lab Information System', cat: 'Healthcare', yr: '2025–26', img: 'lis.jpg', cs: 'case-study/lims/', role: 'Sr. UX/UI Designer · Tekreant', d: 'B2B lab information system with a client portal and admin control panel: sample tracking, data entry, reporting and payments. Designed for data clarity and lower cognitive load, with HIPAA privacy-by-design and role-based access.', tags: ['HIPAA', 'Dashboards', 'Design system', 'B2B'] },
     { t: 'Mr Yoda', k: 'Healthcare AI eCommerce', cat: 'AI', yr: '2025', img: 'mryoda.jpg', url: 'https://www.mryoda.com/', role: 'Sr. UX/UI Designer · Tekreant', d: 'iOS and Android app combining an AI chatbot with medicine ordering. Conversational flows guide users from symptoms to checkout across multiple touchpoints.', tags: ['Chatbot UX', 'Mobile', 'eCommerce', 'B2C'] },
     { t: 'T2X Accelerator', k: 'AI-driven SaaS migration', cat: 'AI', yr: '2024–25', img: 'dataskate.jpg', url: 'https://dataskate.ai/', role: 'UI/UX Designer · DataSkate', d: 'Simplified legacy-to-modern data migration for enterprise clients: data-heavy flows, automation sequences and error-reducing UI that significantly improved task success.', tags: ['Enterprise', 'Automation', 'Data UX'] },
     { t: 'Ceipal ATS', k: 'HRTech enterprise SaaS', cat: 'Enterprise', yr: '2022–24', img: 'ceipal.jpg', url: 'https://www.ceipal.com/', role: 'UI/UX Designer · Ceipal', d: 'Led the ATS redesign across web and mobile and built the organisation-wide design system. SVG animations and micro-interactions lifted engagement by 18%.', tags: ['Design system', 'SVG motion', 'Web + mobile'] },
@@ -200,6 +200,7 @@
     $('#mMeta').innerHTML = `<dt>Project</dt><dd>${p.k}</dd><dt>Role</dt><dd>${p.role}</dd>`;
     $('#mTags').innerHTML = p.tags.map((x) => `<li>${x}</li>`).join('');
     const l = $('#mLink'); if (p.url) { l.href = p.url; l.style.display = ''; } else l.style.display = 'none';
+    const c = $('#mCase'); if (p.cs) { c.href = p.cs; c.style.display = ''; } else c.style.display = 'none';
     modal.classList.add('open');
     setTimeout(() => $('#mClose').focus(), 50);
   }

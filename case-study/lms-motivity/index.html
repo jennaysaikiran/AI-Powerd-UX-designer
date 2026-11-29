@@ -1,0 +1,415 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Motivity LMS — Multi-tenant learning platform case study · Saikiran Jennay</title>
+  <meta name="description" content="End-to-end UX case study 2027: research to design for Motivity LMS, a multi-tenant learning platform with Learner, Admin, Skill-Master and Content Authoriser roles, with screen-by-screen user flows.">
+  <meta name="theme-color" content="#04070d">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Saira:wght@300;400;500;600;700&family=Tektur:wght@500;700;800;900&display=swap" rel="stylesheet">
+  <link rel="icon" type="image/svg+xml" href="../../assets/img/favicon.svg">
+  <link rel="stylesheet" href="../lims/lims.css">
+  <style>
+    /* screen-wise flow strips */
+    .flow { margin-top: 40px; border: 1px solid var(--line); border-radius: 14px; padding: 26px; background: var(--bg2); }
+    .flow + .flow { margin-top: 22px; }
+    .flow-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 10px 18px; margin-bottom: 18px; }
+    .flow-head h3 { font-family: var(--display); font-size: 1.25rem; }
+    .flow-head .tag { font-family: var(--mono); font-size: .72rem; letter-spacing: .14em; text-transform: uppercase; padding: 3px 10px; border-radius: 99px; border: 1px solid currentColor; }
+    .flow-head p { color: var(--mute); font-size: .92rem; flex-basis: 100%; }
+    .strip { display: flex; gap: 0; overflow-x: auto; padding-bottom: 8px; scroll-snap-type: x mandatory; }
+    .node { flex: 0 0 172px; scroll-snap-align: start; position: relative; padding-right: 26px; }
+    .node:last-child { padding-right: 0; }
+    .node:not(:last-child)::after { content: "→"; position: absolute; right: 5px; top: 40px; color: var(--cyan); font-size: 15px; }
+    .node .scr { height: 92px; border-radius: 8px; background: var(--p-bg); border: 1px solid var(--line2); padding: 8px; display: grid; grid-template-rows: 8px 1fr; gap: 6px; }
+    .node .scr i { display: block; border-radius: 3px; background: var(--p-primary); opacity: .85; }
+    .node .scr b { display: block; border-radius: 4px; background: repeating-linear-gradient(180deg, #dfe6f1 0 7px, transparent 7px 13px); }
+    .node.dec .scr { background: rgba(255,181,71,.08); border-color: var(--amber); place-items: center; grid-template-rows: 1fr; color: var(--amber); font-family: var(--mono); font-size: .7rem; text-align: center; }
+    .node h4 { margin-top: 10px; font-size: .9rem; line-height: 1.3; }
+    .node small { display: block; color: var(--mute); font-size: .78rem; line-height: 1.4; margin-top: 4px; }
+    .node .n { font-family: var(--mono); font-size: .68rem; color: var(--cyan); letter-spacing: .1em; }
+    .bench { width: 100%; border-collapse: collapse; margin-top: 28px; font-size: .9rem; }
+    .bench th, .bench td { border-bottom: 1px solid var(--line); padding: 12px 10px; text-align: left; vertical-align: top; }
+    .bench th { font-family: var(--mono); font-size: .7rem; letter-spacing: .12em; text-transform: uppercase; color: var(--mute); font-weight: 400; }
+    .bench td:first-child { color: var(--text); font-weight: 600; white-space: nowrap; }
+    .bench td { color: var(--soft); }
+    .tablewrap { overflow-x: auto; }
+    .phase { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 28px; }
+    @media (max-width: 720px) { .phase { grid-template-columns: 1fr; } }
+    .phase div { border: 1px solid var(--line); border-radius: 10px; padding: 16px; }
+    .phase b { font-family: var(--mono); font-size: .7rem; color: var(--cyan); letter-spacing: .12em; }
+    .phase h4 { margin: 6px 0 4px; }
+    .phase p { color: var(--mute); font-size: .85rem; }
+  </style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="top">
+  <div class="wrap">
+    <a class="back" href="../../index.html"><span class="mark">SJ</span><span>SAIKIRAN</span></a>
+    <nav class="toc" aria-label="Case study sections">
+      <a href="#context">Context</a><a href="#process">Process</a><a href="#benchmark">Benchmark</a><a href="#problem">Problem</a><a href="#research">Research</a><a href="#ia">IA</a><a href="#flows">User flows</a><a href="#decisions">Decisions</a><a href="#system">System</a><a href="#impact">Impact</a>
+    </nav>
+  </div>
+  <span class="readbar" id="readbar"></span>
+</header>
+
+<main id="main">
+<!-- ================= HERO ================= -->
+<section class="hero">
+  <div class="wrap">
+    <p class="label">Case study 2027 · EdTech · B2B SaaS</p>
+    <h1>Motivity LMS<span>Every tenant, every role</span></h1>
+    <p class="lede">A multi-tenant Learning Management System where each client organisation gets its own space, with its own learners, teams, course catalogue and reports. I designed it end to end, from research and information architecture through user flows to high-fidelity screens, for four roles: Learner, Admin, Skill-Master and Content Authoriser.</p>
+    <dl class="facts">
+      <div><dt>Role</dt><dd>UX/UI Product Designer · end-to-end owner</dd></div>
+      <div><dt>Team</dt><dd>Design · PM · engineering · L&amp;D stakeholders</dd></div>
+      <div><dt>Platform</dt><dd>Responsive web (MUI, blue theme) · mobile-ready</dd></div>
+      <div><dt>Scope</dt><dd>4 role modules · auth · reports · design system</dd></div>
+      <div><dt>Deliverables</dt><dd>IA · flows · low-fi · hi-fi · style guide</dd></div>
+      <div><dt>Tools</dt><dd>Figma · FigJam · Claude · Jira</dd></div>
+    </dl>
+  </div>
+</section>
+
+<!-- ================= TL;DR ================= -->
+<section class="s" id="tldr">
+  <div class="wrap">
+    <div class="s-head"><span class="s-num">00</span><div><p class="label">TL;DR</p><h2>From a course list to <em>a learning journey</em> for every role.</h2></div></div>
+    <div class="stats rv">
+      <div class="stat"><b>4<small>roles</small></b><p class="ba"><i>one login, scoped UI</i></p><p>Learner, Admin, Skill-Master and Content Authoriser each see only their own modules</p></div>
+      <div class="stat"><b>8<small>areas</small></b><p class="ba"><i>learner navigation</i></p><p>Overview, Social Feed, Team Learning, Recommendations, Certificates, Categories, Reports, Settings</p></div>
+      <div class="stat"><b>2<small>sign-in paths</small></b><p class="ba"><i>internal SSO + external email</i></p><p>Employees and outside learners land in the same tenant without separate apps</p></div>
+      <div class="stat"><b>11<small>reports</small></b><p class="ba"><i>one report hub</i></p><p>Login frequency, completion ratio, leaderboard, assessments, journeys and more, plus scheduling</p></div>
+    </div>
+    <p class="note">Counts come straight from the Figma IA and screens. Add your own before/after usability numbers here once you have them from testing or analytics.</p>
+  </div>
+</section>
+
+<!-- ================= CONTEXT ================= -->
+<section class="s" id="context">
+  <div class="wrap">
+    <div class="s-head"><span class="s-num">01</span><div><p class="label">Business context</p><h2>Companies wanted to grow skills, not just host videos.</h2></div></div>
+    <div class="prose">
+      <p>Motivity sells a learning platform to many client organisations at once. Each organisation is a <b>tenant</b>: it has its own users, teams, branding, catalogue and reports, but they all run on one product and one codebase.</p>
+      <p>The first version was a course list with a progress bar. Clients said learners joined, watched one video and never came back, and L&amp;D managers could not prove that training changed anything. The brief was to turn it into a platform people return to and managers can measure.</p>
+    </div>
+    <div class="cols rv">
+      <div class="card"><p class="label">Goal 01 · Engagement</p><h3>Make learners come back</h3><p>Gamification, a personal journey, social feed and team rankings give a reason to return every week.</p></div>
+      <div class="card"><p class="label">Goal 02 · Scale</p><h3>Onboard a new client fast</h3><p>Tenant setup, user import, roles and a shared catalogue with per-tenant content.</p></div>
+      <div class="card"><p class="label">Goal 03 · Proof</p><h3>Show learning outcomes</h3><p>A report hub with completion, assessment and skill data that managers can schedule and export.</p></div>
+      <div class="card"><p class="label">Goal 04 · Content</p><h3>Publish quality courses</h3><p>A clear authoring and review flow so Skill-Masters and Content Authorisers keep the catalogue fresh.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= PROCESS ================= -->
+<section class="s" id="process">
+  <div class="wrap">
+    <div class="s-head"><span class="s-num">02</span><div><p class="label">Process · research to design</p><h2>Double diamond, mapped to the Figma pages.</h2></div></div>
+    <div class="phase rv">
+      <div><b>01 · DISCOVER</b><h4>Research</h4><p>Stakeholder interviews, learner interviews, benchmark of LMS products and case studies.</p></div>
+      <div><b>02 · DEFINE</b><h4>Synthesis</h4><p>Personas per role, problem statements, How-might-we questions, success metrics.</p></div>
+      <div><b>03 · STRUCTURE</b><h4>IA &amp; flows</h4><p>Role-based sitemap and learner flow map (Figma page <i>Style Guide=flow</i>).</p></div>
+      <div><b>04 · DEVELOP</b><h4>Low-fi</h4><p>Wireframes and layout drafts (pages <i>LowFi</i>, <i>UI Layouts – Draft</i>, <i>High and low level designs</i>).</p></div>
+      <div><b>05 · DELIVER</b><h4>Hi-fi &amp; system</h4><p>Final screens per module (page <i>Final Hifi – Layouts</i>), style guide and components.</p></div>
+      <div><b>06 · VALIDATE</b><h4>Test &amp; iterate</h4><p>Usability sessions on the prototype, then the "Modified elements" iteration round.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= BENCHMARK ================= -->
+<section class="s" id="benchmark">
+  <div class="wrap">
+    <div class="s-head"><span class="s-num">03</span><div><p class="label">Benchmark · competitive &amp; case-study analysis</p><h2>What the strongest LMS experiences get right.</h2></div></div>
+    <div class="prose"><p>Before sketching, I reviewed leading learning products and published LMS case studies to find the patterns that keep learners engaged and keep admins in control. I kept what fit a multi-tenant B2B product and noted the gaps we could own.</p></div>
+    <div class="tablewrap rv">
+      <table class="bench">
+        <thead><tr><th>Pattern</th><th>Seen in</th><th>What we took</th><th>Where it lives in Motivity</th></tr></thead>
+        <tbody>
+          <tr><td>Continue where you left off</td><td>Coursera, LinkedIn Learning</td><td>The dashboard opens on the next lesson, not the catalogue</td><td>Overview → My Journey</td></tr>
+          <tr><td>Personalised recommendations</td><td>LinkedIn Learning, Udemy Business</td><td>Recommendations from skills, likes and trends</td><td>Recommendations</td></tr>
+          <tr><td>Gamification &amp; leaderboards</td><td>Duolingo, 360Learning</td><td>Learner score and team ranking, kept friendly rather than punishing</td><td>Overview · Team Learning</td></tr>
+          <tr><td>Social / peer learning</td><td>360Learning, Workplace</td><td>A feed where learners post, edit and react</td><td>Social Feed</td></tr>
+          <tr><td>Certificates as proof</td><td>Coursera, Google Skillshop</td><td>Earned certificates plus the next one to aim for</td><td>Certificates</td></tr>
+          <tr><td>Skills taxonomy</td><td>Docebo, Degreed</td><td>Catalogue organised by functional skills and digital tools</td><td>Categories · Skill-Master</td></tr>
+          <tr><td>Admin report hub &amp; scheduler</td><td>Docebo, TalentLMS</td><td>One hub with saved, scheduled reports</td><td>Reports &amp; Analytics</td></tr>
+          <tr><td>Tenant-aware admin</td><td>TalentLMS branches, Docebo extended enterprise</td><td>Tenant is always visible and scopes every admin action</td><td>Admin module</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="cols rv">
+      <div class="card"><p class="label">Gap we owned</p><h3>Team learning</h3><p>Most products treat learning as solo. We made teams first-class: team lists, rankings and shared courses.</p></div>
+      <div class="card"><p class="label">Gap we owned</p><h3>One login, many roles</h3><p>Competitors often split admin and learner into separate apps. We scope one interface by role.</p></div>
+      <div class="card"><p class="label">Gap we owned</p><h3>Content governance</h3><p>A dedicated Content Authoriser role reviews courses before they reach learners.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= PROBLEM ================= -->
+<section class="s" id="problem">
+  <div class="wrap">
+    <div class="s-head"><span class="s-num">04</span><div><p class="label">The problem</p><h2>Learners drifted away, admins flew blind, content went stale.</h2></div></div>
+    <div class="cols rv">
+      <div class="card pain"><p class="label">Learner</p><h3>No reason to return</h3><ul><li>Landing page was a flat course list</li><li>No sense of progress across courses</li><li>Nothing social; learning felt lonely</li></ul></div>
+      <div class="card pain"><p class="label">Admin</p><h3>No proof of impact</h3><ul><li>Reports exported to spreadsheets by hand</li><li>No view of which teams were behind</li><li>Adding users and teams took many steps</li></ul></div>
+      <div class="card pain"><p class="label">Skill-Master</p><h3>Skills not linked to courses</h3><ul><li>Courses tagged loosely, hard to find</li><li>No structure of skill → category → course</li></ul></div>
+      <div class="card pain"><p class="label">Content Authoriser</p><h3>No review step</h3><ul><li>Courses went live without a quality check</li><li>No status for draft, in review or published</li></ul></div>
+    </div>
+    <blockquote class="quote">"I can tell you how many people logged in. I can't tell you if anyone got better at their job."<cite>L&amp;D manager · stakeholder interview</cite></blockquote>
+  </div>
+</section>
+
+<!-- ================= RESEARCH ================= -->
+<section class="s" id="research">
+  <div class="wrap">
+    <div class="s-head"><span class="s-num">05</span><div><p class="label">Research</p><h2>Four roles, four very different days.</h2></div></div>
+    <div class="cols rv">
+      <div class="card"><p class="label">Stakeholder interviews</p><h3>L&amp;D, HR, sales, founders</h3><p>Business goals, client complaints and what "success" means for a tenant.</p></div>
+      <div class="card"><p class="label">User interviews</p><h3>Learners &amp; admins</h3><p>Why people start courses, why they stop, and what managers report upward.</p></div>
+      <div class="card"><p class="label">Benchmark</p><h3>LMS products &amp; case studies</h3><p>Patterns for engagement, skills and reporting (section 03).</p></div>
+      <div class="card"><p class="label">Card sorting</p><h3>Navigation labels</h3><p>Validated the eight learner areas and the admin groupings.</p></div>
+    </div>
+
+    <h3 class="label" style="margin-top:64px">Personas · one per role</h3>
+    <div class="cols rv">
+      <div class="card persona"><span class="avatar" style="background:#41d8ff">LR</span><div><h3>Arjun · Learner</h3><p class="role">Employee · learns on breaks</p></div><dl><dt>Needs</dt><dd>Pick up where he left off; see progress; earn certificates that count</dd><dt>Pain</dt><dd>Too many courses, no guidance, nothing to show for it</dd></dl></div>
+      <div class="card persona"><span class="avatar" style="background:#3ddc97">AD</span><div><h3>Meera · Tenant Admin</h3><p class="role">L&amp;D manager · 800 learners</p></div><dl><dt>Needs</dt><dd>Add users and teams fast; assign courses; schedule reports to leadership</dd><dt>Pain</dt><dd>Manual exports; no view of lagging teams</dd></dl></div>
+      <div class="card persona"><span class="avatar" style="background:#ffb547">SM</span><div><h3>Ravi · Skill-Master</h3><p class="role">Subject expert · owns a skill area</p></div><dl><dt>Needs</dt><dd>Organise skills and categories; build courses for them</dd><dt>Pain</dt><dd>Courses scattered, no skill structure</dd></dl></div>
+      <div class="card persona"><span class="avatar" style="background:#a78bfa">CA</span><div><h3>Sana · Content Authoriser</h3><p class="role">Quality reviewer</p></div><dl><dt>Needs</dt><dd>A clear queue of courses to review; approve or send back with notes</dd><dt>Pain</dt><dd>No status, no history, content goes live unchecked</dd></dl></div>
+    </div>
+
+    <h3 class="label" style="margin-top:64px">Key insights → How might we</h3>
+    <div class="cols rv">
+      <div class="card"><p class="label">Insight 1</p><h3>Learners return for progress, not content</h3><p><b>HMW</b> make the dashboard show "my journey" and the next step first?</p></div>
+      <div class="card"><p class="label">Insight 2</p><h3>Peers motivate more than reminders</h3><p><b>HMW</b> make learning visible across a team without shaming anyone?</p></div>
+      <div class="card"><p class="label">Insight 3</p><h3>Admins report the same numbers every month</h3><p><b>HMW</b> let them save and schedule reports instead of rebuilding them?</p></div>
+      <div class="card"><p class="label">Insight 4</p><h3>Each tenant thinks it is the only customer</h3><p><b>HMW</b> keep tenant scope obvious while sharing one product?</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= IA ================= -->
+<section class="s" id="ia">
+  <div class="wrap">
+    <div class="s-head"><span class="s-num">06</span><div><p class="label">Information architecture</p><h2>Tenant → sign-in → role → module.</h2></div></div>
+    <div class="prose"><p>Every session starts by resolving the <b>tenant</b> (which organisation) and the <b>role</b> (what this person can do). Internal employees sign in with company SSO and external learners with email; both reach <b>Authentication Success</b> and land in the modules their role allows. The learner tree below comes directly from the Figma flow map.</p></div>
+    <div class="diagram rv" role="img" aria-label="Information architecture: tenant, two sign-in paths into authentication success, then four role modules. The learner module branches into eight areas with sub-pages.">
+      <svg viewBox="0 0 1180 600" xmlns="http://www.w3.org/2000/svg">
+        <defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#41d8ff"/></marker></defs>
+        <rect x="450" y="10" width="280" height="50" rx="8" fill="#0b2340" stroke="#41d8ff"/>
+        <text x="590" y="33" text-anchor="middle" fill="#eef3fa" font-size="15" font-weight="700">Tenant · client organisation</text>
+        <text x="590" y="50" text-anchor="middle" fill="#8592a8" font-size="11">branding · users · teams · catalogue · reports</text>
+        <path d="M590 60V76H400V92M590 76H780V92" stroke="#41d8ff" fill="none" marker-end="url(#ar)"/>
+        <g font-size="12.5" text-anchor="middle" fill="#eef3fa">
+          <rect x="310" y="94" width="180" height="38" rx="19" fill="rgba(255,181,71,.1)" stroke="#ffb547"/><text x="400" y="118">Internal · company SSO</text>
+          <rect x="690" y="94" width="180" height="38" rx="19" fill="rgba(255,181,71,.1)" stroke="#ffb547"/><text x="780" y="118">External · email sign-in</text>
+        </g>
+        <path d="M400 132V150H780V132M590 150V164" stroke="#41d8ff" fill="none" marker-end="url(#ar)"/>
+        <rect x="490" y="166" width="200" height="36" rx="6" fill="#103a2e" stroke="#3ddc97"/>
+        <text x="590" y="189" text-anchor="middle" fill="#eef3fa" font-size="13" font-weight="600">Authentication success</text>
+        <path d="M590 202V218H140V236M590 218H440V236M590 218H740V236M590 218H1040V236" stroke="rgba(120,210,255,.45)" fill="none"/>
+        <g font-size="13" font-weight="700" fill="#eef3fa" text-anchor="middle">
+          <rect x="60" y="236" width="160" height="40" rx="6" fill="#0d2a4a" stroke="#41d8ff"/><text x="140" y="261">Learner</text>
+          <rect x="360" y="236" width="160" height="40" rx="6" fill="#123a2a" stroke="#3ddc97"/><text x="440" y="261">Admin</text>
+          <rect x="660" y="236" width="160" height="40" rx="6" fill="#3a2a10" stroke="#ffb547"/><text x="740" y="261">Skill-Master</text>
+          <rect x="960" y="236" width="160" height="40" rx="6" fill="#2a2140" stroke="#a78bfa"/><text x="1040" y="261">Content Authoriser</text>
+        </g>
+        <g font-size="11.5" fill="#c3cedd">
+          <text x="370" y="300">Overview dashboard</text><text x="370" y="320">Users &amp; teams</text><text x="370" y="340">Team creation</text><text x="370" y="360">Course catalogue</text><text x="370" y="380">Course assignment</text><text x="370" y="400">Reports &amp; analytics</text><text x="370" y="420">Tenant settings</text>
+          <text x="670" y="300">Skills &amp; categories</text><text x="670" y="320">Course catalogue</text><text x="670" y="340">Add course</text><text x="670" y="360">Modules &amp; lessons</text><text x="670" y="380">Quizzes &amp; assessments</text><text x="670" y="400">Submit for review</text>
+          <text x="970" y="300">Review queue</text><text x="970" y="320">Course preview</text><text x="970" y="340">Approve / send back</text><text x="970" y="360">Comments &amp; history</text><text x="970" y="380">Published content</text>
+        </g>
+        <rect x="20" y="440" width="1140" height="148" rx="8" fill="rgba(65,216,255,.05)" stroke="rgba(120,210,255,.2)"/>
+        <text x="40" y="466" fill="#41d8ff" font-size="11" font-family="JetBrains Mono" letter-spacing="2">LEARNER MODULE · 8 AREAS (FROM FIGMA FLOW MAP)</text>
+        <g font-size="12" fill="#eef3fa" font-weight="600">
+          <text x="40" y="494">Overview</text><text x="180" y="494">Social Feed</text><text x="320" y="494">Team Learning</text><text x="465" y="494">Recommendations</text><text x="630" y="494">Certificates</text><text x="765" y="494">Categories</text><text x="890" y="494">Reports</text><text x="1020" y="494">Settings</text>
+        </g>
+        <g font-size="10.5" fill="#8592a8">
+          <text x="40" y="514">Dashboard analytics</text><text x="40" y="530">My Journey · Gamification</text><text x="40" y="546">New &amp; top courses</text><text x="40" y="562">Profile · Calendar</text><text x="40" y="578">Notifications</text>
+          <text x="180" y="514">Posts: add,</text><text x="180" y="530">edit, delete</text>
+          <text x="320" y="514">All teams</text><text x="320" y="530">Team ranking</text><text x="320" y="546">Team courses</text>
+          <text x="465" y="514">Recent search</text><text x="465" y="530">Liked topics</text><text x="465" y="546">Trending · New</text>
+          <text x="630" y="514">My certificates</text><text x="630" y="530">Recommended</text><text x="630" y="546">certifications</text>
+          <text x="765" y="514">Functional skills</text><text x="765" y="530">Digital tools</text><text x="765" y="546">Course catalogue</text>
+          <text x="890" y="514">Login frequency</text><text x="890" y="530">Completion ratio</text><text x="890" y="546">Leaderboard · Quiz</text><text x="890" y="562">Journeys · Progress</text>
+          <text x="1020" y="514">Manage</text><text x="1020" y="530">notifications</text>
+        </g>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<!-- ================= FLOWS ================= -->
+<section class="s" id="flows">
+  <div class="wrap">
+    <div class="s-head"><span class="s-num">07</span><div><p class="label">Screen-wise user flows</p><h2>Every role, screen by screen.</h2></div></div>
+    <div class="prose"><p>Each flow follows one persona through the real screens in the Figma file, from the moment they arrive to the moment their goal is done. Amber tiles are decisions or system checks.</p></div>
+
+    <!-- FLOW 1: onboarding / auth -->
+    <div class="flow rv">
+      <div class="flow-head"><span class="tag" style="color:#ffb547">Flow A · All roles</span><h3>Sign in and land in the right tenant</h3><p>Goal: get any user from the login page into their own organisation and role in under a minute.</p></div>
+      <div class="strip">
+        <div class="node"><div class="scr"><i></i><b></b></div><span class="n">A1</span><h4>Login</h4><small>Tenant branding; choose company SSO or email</small></div>
+        <div class="node dec"><div class="scr">Internal or<br>external?</div><span class="n">A2</span><h4>Sign-in path</h4><small>Employees go to SSO; outside learners use email</small></div>
+        <div class="node"><div class="scr"><i></i><b></b></div><span class="n">A3</span><h4>SSO / email verify</h4><small>Company identity provider or email + password / code</small></div>
+        <div class="node dec"><div class="scr">Resolve tenant<br>+ role</div><span class="n">A4</span><h4>Authentication success</h4><small>System loads the tenant and the user's role</small></div>
+        <div class="node"><div class="scr"><i></i><b></b></div><span class="n">A5</span><h4>First-time profile</h4><small>Name, team, interests to seed recommendations</small></div>
+        <div class="node"><div class="scr"><i></i><b></b></div><span class="n">A6</span><h4>Role home</h4><small>Learner Overview, Admin dashboard, Skill-Master or Authoriser queue</small></div>
+      </div>
+    </div>
+
+    <!-- FLOW 2: learner learn -->
+    <div class="flow rv">
+      <div class="flow-head"><span class="tag" style="color:#41d8ff">Flow B · Learner</span><h3>Find a course, learn, earn a certificate</h3><p>Goal: Arjun opens the app on a break and finishes a lesson in minutes.</p></div>
+      <div class="strip">
+        <div class="node"><div class="scr"><i></i><b></b></div><span class="n">B1</span><h4>Overview</h4><small>My Journey, learner score, continue-learning card</small></div>
+        <div class="node"><div class="scr"><i></i><b></b></div><span class="n">B2</span><h4>Recommendations</h4><small>Trending, newly added, based on liked topics</small></div>
+        <div class="node"><div class="scr"><i></i><b></b></div><span class="n">B3</span><h4>Categories</h4><small>Functional skills, digital tools, full catalogue</small></div>
+        <div class="node"><div class="scr"><i></i><b></b></div><span class="n">B4</span><h4>Course details</h4><small>Outcomes, modules, duration, certificate, enrol</small></div>
+        <div class="node"><div class="scr"><i></i><b></b></div><span class="n">B5</span><h4>Lesson player</h4><small>Video / reading, notes, next lesson, progress saved</small></div>
+        <div class="node dec"><div class="scr">Quiz<br>passed?</div><span class="n">B6</span><h4>Quiz / assessment</h4><small>Fail → review lessons and retry</small></div>
+        <div class="node"><div class="scr"><i></i><b></b></div><span class="n">B7</span><h4>Course complete</h4><small>Points added, badge, share to Social Feed</small></div>
+        <div class="node"><div class="scr"><i></i><b></b></div><span class="n">B8</span><h4>Certificates</h4><small>Download, share, see the recommended next one</small></div>
+      </div>
+    </div>
+
+    <!-- FLOW 3: learner social/team -->
+    <div class="flow rv">
+      <div class="flow-head"><span class="tag" style="color:#41d8ff">Flow C · Learner</span><h3>Learn with the team</h3><p>Goal: peers keep each other going with team rankings, shared courses and posts.</p></div>
+      <div class="strip">
+        <div class="node"><div class="scr"><i></i><b></b></div><span class="n">C1</span><h4>Overview</h4><small>Notification: "Your team moved up to #3"</small></div>
+        <div class="node"><div class="scr"><i></i><b></b></div><span class="n">C2</span><h4>Team Learning</h4><small>All teams and the team list ranked by score</small></div>
+        <div class="node"><div class="scr"><i></i><b></b></div><span class="n">C3</span><h4>Team detail</h4><small>Members, shared courses, team progress</small></div>
+        <div class="node"><div class="scr"><i></i><b></b></div><span class="n">C4</span><h4>Join team course</h4><small>Enrol in a course the team is taking together</small></div>
+        <div class="node"><div class="scr"><i></i><b></b></div><span class="n">C5</span><h4>Social Feed</h4><small>Add, edit or delete posts; react and comment</small></div>
+        <div class="node"><div class="scr"><i></i><b></b></div><span class="n">C6</span><h4>Calendar</h4><small>Live sessions and deadlines in one place</small></div>
+      </div>
+    </div>
+
+    <!-- FLOW 4: admin -->
+    <div class="flow rv">
+      <div class="flow-head"><span class="tag" style="color:#3ddc97">Flow D · Admin</span><h3>Set up teams, assign learning, report results</h3><p>Goal: Meera onboards a new department and sends leadership a monthly report automatically.</p></div>
+      <div class="strip">
+        <div class="node"><div class="scr"><i></i><b></b></div><span class="n">D1</span><h4>Admin overview</h4><small>Active learners, completion, teams behind schedule</small></div>
+        <div class="node"><div class="scr"><i></i><b></b></div><span class="n">D2</span><h4>Users</h4><small>Invite or bulk-import users into the tenant</small></div>
+        <div class="node"><div class="scr"><i></i><b></b></div><span class="n">D3</span><h4>Team creation</h4><small>Name, lead, members (MUI form, blue theme)</small></div>
+        <div class="node"><div class="scr"><i></i><b></b></div><span class="n">D4</span><h4>Course catalogue</h4><small>Filter by category and skill; pick courses</small></div>
+        <div class="node"><div class="scr"><i></i><b></b></div><span class="n">D5</span><h4>Assign courses</h4><small>To users or teams, with due dates and reminders</small></div>
+        <div class="node"><div class="scr"><i></i><b></b></div><span class="n">D6</span><h4>Reports &amp; analytics</h4><small>Report hub: completion, login, leaderboard, assessments</small></div>
+        <div class="node dec"><div class="scr">Save &amp;<br>schedule?</div><span class="n">D7</span><h4>Report scheduler</h4><small>Weekly / monthly email to leadership</small></div>
+        <div class="node"><div class="scr"><i></i><b></b></div><span class="n">D8</span><h4>Export / share</h4><small>PDF / CSV, or a link for stakeholders</small></div>
+      </div>
+    </div>
+
+    <!-- FLOW 5: skill-master -->
+    <div class="flow rv">
+      <div class="flow-head"><span class="tag" style="color:#ffb547">Flow E · Skill-Master</span><h3>Build a course for a skill</h3><p>Goal: Ravi turns his expertise into a structured course linked to the right skill.</p></div>
+      <div class="strip">
+        <div class="node"><div class="scr"><i></i><b></b></div><span class="n">E1</span><h4>Skill-Master home</h4><small>My skills, my courses and their status</small></div>
+        <div class="node"><div class="scr"><i></i><b></b></div><span class="n">E2</span><h4>Category</h4><small>Create or pick a skill category</small></div>
+        <div class="node"><div class="scr"><i></i><b></b></div><span class="n">E3</span><h4>Add course</h4><small>Title, outcomes, level, thumbnail, skill tags</small></div>
+        <div class="node"><div class="scr"><i></i><b></b></div><span class="n">E4</span><h4>Modules &amp; lessons</h4><small>Upload video, documents, reorder by drag</small></div>
+        <div class="node"><div class="scr"><i></i><b></b></div><span class="n">E5</span><h4>Quiz builder</h4><small>Questions, pass mark, graded assessment</small></div>
+        <div class="node"><div class="scr"><i></i><b></b></div><span class="n">E6</span><h4>Preview</h4><small>See it exactly as a learner will</small></div>
+        <div class="node"><div class="scr"><i></i><b></b></div><span class="n">E7</span><h4>Submit for review</h4><small>Status changes to "In review"</small></div>
+      </div>
+    </div>
+
+    <!-- FLOW 6: content authoriser -->
+    <div class="flow rv">
+      <div class="flow-head"><span class="tag" style="color:#a78bfa">Flow F · Content Authoriser</span><h3>Review and publish</h3><p>Goal: Sana checks quality before anything reaches learners.</p></div>
+      <div class="strip">
+        <div class="node"><div class="scr"><i></i><b></b></div><span class="n">F1</span><h4>Review queue</h4><small>Courses in review, sorted by submitted date</small></div>
+        <div class="node"><div class="scr"><i></i><b></b></div><span class="n">F2</span><h4>Course preview</h4><small>Lessons, quiz, metadata in one view</small></div>
+        <div class="node"><div class="scr"><i></i><b></b></div><span class="n">F3</span><h4>Checklist &amp; comments</h4><small>Quality checklist, inline comments per lesson</small></div>
+        <div class="node dec"><div class="scr">Approve or<br>send back?</div><span class="n">F4</span><h4>Decision</h4><small>Send back returns it to the Skill-Master with notes</small></div>
+        <div class="node"><div class="scr"><i></i><b></b></div><span class="n">F5</span><h4>Publish</h4><small>Choose tenants or audience; course goes live</small></div>
+        <div class="node"><div class="scr"><i></i><b></b></div><span class="n">F6</span><h4>Learners notified</h4><small>Appears in Newly added and Recommendations</small></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= DECISIONS ================= -->
+<section class="s" id="decisions">
+  <div class="wrap">
+    <div class="s-head"><span class="s-num">08</span><div><p class="label">Design decisions</p><h2>Six calls that shaped the product.</h2></div></div>
+    <div class="decisions">
+      <article class="decision rv"><div><h3>One app, role-scoped navigation</h3><p>Everyone signs in to the same product. The sidebar shows only the modules their role allows, so a Skill-Master who is also a learner switches mode rather than app.</p></div><div class="tr"><p><b class="ok">Why</b>Separate admin and learner apps doubled maintenance and confused people with two roles.</p><p><b>Trade-off</b>Permissions had to be designed screen by screen, not just per module.</p></div></article>
+      <article class="decision rv"><div><h3>Journey-first dashboard</h3><p>The Overview opens on My Journey and a "continue learning" card, followed by score, new courses and calendar.</p></div><div class="tr"><p><b class="ok">Why</b>Interviews showed people come back for progress, not to browse.</p><p><b>Trade-off</b>Less space for promoted content, which sales wanted; we gave it a slot under recommendations.</p></div></article>
+      <article class="decision rv"><div><h3>Friendly gamification</h3><p>Points, badges and team rankings celebrate progress. Individual rank is visible only to the learner; teams compete publicly.</p></div><div class="tr"><p><b class="ok">Why</b>Public individual leaderboards discouraged people at the bottom.</p><p><b>Trade-off</b>Less "competition" for top performers, so badges reward streaks too.</p></div></article>
+      <article class="decision rv"><div><h3>Two sign-in paths, one destination</h3><p>Internal SSO and external email both end at Authentication Success, which resolves tenant and role before anything renders.</p></div><div class="tr"><p><b class="ok">Why</b>Clients train contractors and partners as well as staff.</p><p><b>Trade-off</b>Extra edge cases (same email in two tenants) needed a tenant picker.</p></div></article>
+      <article class="decision rv"><div><h3>Report hub with a scheduler</h3><p>Eleven standard reports in one hub. Any report can be saved with filters and scheduled to email.</p></div><div class="tr"><p><b class="ok">Why</b>Admins rebuilt the same report every month.</p><p><b>Trade-off</b>Custom report builder postponed to a later release.</p></div></article>
+      <article class="decision rv"><div><h3>Review gate before publish</h3><p>Courses move Draft → In review → Published. The Content Authoriser approves or sends back with comments.</p></div><div class="tr"><p><b class="ok">Why</b>Clients worried about outdated or wrong content reaching staff.</p><p><b>Trade-off</b>Slower publishing; we added a "minor edit" fast lane.</p></div></article>
+    </div>
+  </div>
+</section>
+
+<!-- ================= SYSTEM ================= -->
+<section class="s" id="system">
+  <div class="wrap">
+    <div class="s-head"><span class="s-num">09</span><div><p class="label">Design system · from the Figma style guide</p><h2>Blue for trust, orange for momentum.</h2></div></div>
+    <div class="cols rv">
+      <div class="card"><p class="label">Colour</p><h3>Three ramps</h3><p><b>Primary blue</b> for actions and navigation, <b>orange</b> for highlights, streaks and the flow map, and a <b>neutral grey</b> ramp for surfaces and text. Each ramp runs from 50 to 900.</p></div>
+      <div class="card"><p class="label">Typography</p><h3>Clear hierarchy</h3><p>Headings H1 36 px, H2 34, H3 32, H4 28 and down; body sizes 18, 16, 14 and 12. Weights: Bold, Semibold, Medium, Regular.</p></div>
+      <div class="card"><p class="label">Components</p><h3>Built on MUI</h3><p>Cards, tables, course tiles, progress rings, chips for status (Draft, In review, Published) and the role-scoped sidebar.</p></div>
+      <div class="card"><p class="label">Iteration</p><h3>"Modified elements"</h3><p>After testing, a round of refined components replaced earlier versions across all modules.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= IMPACT ================= -->
+<section class="s" id="impact">
+  <div class="wrap">
+    <div class="s-head"><span class="s-num">10</span><div><p class="label">Impact · success metrics</p><h2>What we set out to move.</h2></div></div>
+    <div class="stats rv">
+      <div class="stat"><b>WAU</b><p>Weekly active learners per tenant</p></div>
+      <div class="stat"><b>%</b><p>Course completion ratio</p></div>
+      <div class="stat"><b>min</b><p>Time for an admin to create a team and assign a course</p></div>
+      <div class="stat"><b>days</b><p>Time from course draft to published</p></div>
+    </div>
+    <p class="note">These are the metrics agreed with stakeholders. Replace each tile with your measured before → after numbers.</p>
+  </div>
+</section>
+
+<section class="s" id="learnings">
+  <div class="wrap">
+    <div class="s-head"><span class="s-num">11</span><div><p class="label">Reflection</p><h2>What I learned designing for many tenants.</h2></div></div>
+    <div class="cols rv">
+      <div class="card"><p class="label">01</p><h3>Roles are the real navigation</h3><p>Designing four role flows first made the IA obvious.</p></div>
+      <div class="card"><p class="label">02</p><h3>Motivation is a design problem</h3><p>Progress, peers and recognition did more than any reminder email.</p></div>
+      <div class="card"><p class="label">03</p><h3>Tenant scope must stay visible</h3><p>Admins must always know which organisation they are changing.</p></div>
+      <div class="card"><p class="label">Next</p><h3>What's coming</h3><p>Native mobile app for learners, AI course recommendations from skill gaps, and a custom report builder.</p></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div class="next">
+      <div><p class="label">Thanks for reading</p><h2>Let's build <em>what's next.</em></h2></div>
+      <div class="cta"><a class="pill solid" href="mailto:jennaysaikiran@gmail.com">Say hello</a><a class="pill" href="https://www.behance.net/jennaysai" target="_blank" rel="noopener">Behance ↗</a><a class="pill" href="../../index.html">← Portfolio</a></div>
+    </div>
+    <small>© 2027 Saikiran Jennay · Motivity LMS case study.</small>
+  </div>
+</footer>
+
+<script>
+  const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .12 });
+  document.querySelectorAll('.rv').forEach((el) => io.observe(el));
+  const bar = document.getElementById('readbar');
+  const links = [...document.querySelectorAll('.toc a')];
+  const secs = links.map((a) => document.querySelector(a.getAttribute('href')));
+  addEventListener('scroll', () => {
+    const h = document.documentElement; bar.style.width = (h.scrollTop / (h.scrollHeight - h.clientHeight) * 100) + '%';
+    let k = -1; secs.forEach((s, i) => { if (s && s.getBoundingClientRect().top < 140) k = i; });
+    links.forEach((a, i) => a.classList.toggle('on', i === k));
+  }, { passive: true });
+</script>
+</body>
+</html>

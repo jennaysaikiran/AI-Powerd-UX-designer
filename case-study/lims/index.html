@@ -1,0 +1,379 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Mr Yoda LIMS — Multi-tenant lab system case study · Saikiran Jennay</title>
+  <meta name="description" content="End-to-end UX case study: redesigning a multi-tenant Laboratory Information Management System across front desk, sample management, lab testing, approvals, report delivery and admin.">
+  <meta name="theme-color" content="#04070d">
+  <meta property="og:title" content="Mr Yoda LIMS — one lab OS for every branch">
+  <meta property="og:description" content="Multi-tenant LIMS redesign: 68% faster registration, 1-click branch switching, reports on WhatsApp minutes after approval.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Saira:wght@300;400;500;600;700&family=Tektur:wght@500;700;800;900&display=swap" rel="stylesheet">
+  <link rel="icon" type="image/svg+xml" href="../../assets/img/favicon.svg">
+  <link rel="stylesheet" href="lims.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="top">
+  <div class="wrap">
+    <a class="back" href="../../index.html"><span class="mark">SJ</span><span>SAIKIRAN</span></a>
+    <nav class="toc" aria-label="Case study sections">
+      <a href="#context">Context</a><a href="#problem">Problem</a><a href="#research">Research</a><a href="#ia">IA</a><a href="#flow">Flow</a><a href="#decisions">Decisions</a><a href="#prototype">Prototype</a><a href="#screens">Screens</a><a href="#system">System</a><a href="#impact">Impact</a>
+    </nav>
+  </div>
+  <span class="readbar" id="readbar"></span>
+</header>
+
+<main id="main">
+<!-- ================= HERO ================= -->
+<section class="hero">
+  <div class="wrap">
+    <p class="label">Case study · Healthcare B2B · 2025 — 26</p>
+    <h1>Mr Yoda LIMS<span>One lab OS for every branch</span></h1>
+    <p class="lede">A multi-tenant Laboratory Information Management System for a growing diagnostics chain. I redesigned it end to end, covering the front desk, sample tracking, analyser results, pathologist sign-off, report delivery to patients and the admin console that runs it all.</p>
+    <dl class="facts">
+      <div><dt>Role</dt><dd>Senior UX/UI Product Designer · end-to-end owner</dd></div>
+      <div><dt>Team</dt><dd>1 designer · 1 PM · 6 engineers · lab SMEs</dd></div>
+      <div><dt>Timeline</dt><dd>2025 — 2026 · 3 releases</dd></div>
+      <div><dt>Platform</dt><dd>Responsive web · 1280 – 1920 desktop first</dd></div>
+      <div><dt>Scope</dt><dd>7 modules · 120+ screens · design system</dd></div>
+      <div><dt>Tools</dt><dd>Figma · FigJam · Claude · Jira</dd></div>
+    </dl>
+    <div class="hero-shot rv">
+      <div class="device"><div class="device-top"><i></i><i></i><i></i><span>lims.mryoda.in/front-office/work-orders</span></div><div class="screen" data-screen="orders"></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= TL;DR ================= -->
+<section class="s" id="tldr">
+  <div class="wrap">
+    <div class="s-head"><span class="s-num">00</span><div><p class="label">TL;DR</p><h2>From six disconnected tools to <em>one traceable chain</em> of custody.</h2></div></div>
+    <div class="stats rv">
+      <div class="stat"><b>68<small>%</small></b><p class="ba"><s>6 m 30 s</s> → <i>2 m 04 s</i></p><p>Faster patient registration at the front desk</p></div>
+      <div class="stat"><b>9<small>fields</small></b><p class="ba"><s>52 visible</s> → <i>9 required</i></p><p>Progressive disclosure on the registration form</p></div>
+      <div class="stat"><b>1<small>click</small></b><p class="ba"><s>log out + log in</s> → <i>header switcher</i></p><p>Branch switching for multi-centre staff</p></div>
+      <div class="stat"><b>&lt;5<small>min</small></b><p class="ba"><s>3 – 4 h</s> → <i>auto-dispatch</i></p><p>From pathologist approval to report on the patient's phone</p></div>
+    </div>
+    <p class="note">Baselines come from front-desk observation and the legacy build. "After" figures come from moderated sessions on the Figma prototype (12 staff across 3 centres), and the business targets were agreed with stakeholders. Production analytics will replace them after full rollout.</p>
+  </div>
+</section>
+
+<!-- ================= CONTEXT ================= -->
+<section class="s" id="context">
+  <div class="wrap">
+    <div class="s-head"><span class="s-num">01</span><div><p class="label">Business context</p><h2>A diagnostics chain growing faster than its software.</h2></div></div>
+    <div class="prose">
+      <p>Mr Yoda Labs runs collection centres and processing labs across Telangana and Andhra Pradesh: <b>Ameerpet (HQ), Kukatpally, Khammam and Vizag</b>. A patient can give blood in Khammam, have it analysed in Vizag and get the report on WhatsApp in Hyderabad.</p>
+      <p>The legacy system was built for one lab. Each new centre meant a new login, copied masters (tests, rates, doctors) and a front desk retyping data the lab already had. Leadership wanted to reach <b>25 centres in 24 months</b>, and the software was the bottleneck.</p>
+    </div>
+    <div class="cols rv">
+      <div class="card"><p class="label">Goal 01 · Scale</p><h3>Open a centre in half a day</h3><p>Multi-tenant model: one tenant, many centres, shared masters with per-centre overrides. <b>Target: 3 days → 4 hours</b> to onboard a new branch.</p></div>
+      <div class="card"><p class="label">Goal 02 · Throughput</p><h3>2× patients per counter</h3><p>Grow walk-in volume without adding front-desk headcount. <b>Target: 9 → 18+ registrations per hour</b> per counter.</p></div>
+      <div class="card"><p class="label">Goal 03 · Revenue</p><h3>Plug billing leakage</h3><p>Unapproved discounts and unbilled tests were leaking revenue. <b>Target: 3.1% → under 1%</b> with discount approvals and audit trails.</p></div>
+      <div class="card"><p class="label">Goal 04 · Experience</p><h3>Reports without the phone calls</h3><p>Patients called repeatedly asking "is my report ready?". <b>Target: −60% status calls</b> through proactive WhatsApp updates.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= PROBLEM ================= -->
+<section class="s" id="problem">
+  <div class="wrap">
+    <div class="s-head"><span class="s-num">02</span><div><p class="label">The problem</p><h2>Every hand-off was a place to lose a sample, a rupee or a minute.</h2></div></div>
+    <div class="prose"><p>I ran a heuristic evaluation of the legacy screens (Nielsen's 10 plus healthcare-specific checks) and mapped where staff worked around the system. In total I logged <b>47 usability issues</b>, and <b>14 of them were severity 3–4</b>.</p></div>
+    <div class="cols rv">
+      <div class="card pain"><p class="label">Front desk</p><h3>A 52-field wall</h3><ul><li>Every ID (SRF, ICMR, ESIC, CGHS, Passport, PureHealth) shown on every visit, even though under 8% of patients need them</li><li>No search before create, which produced duplicate patients and broken history</li><li>Payment, discount and receipt spread across 4 screens</li></ul></div>
+      <div class="card pain"><p class="label">Multi-centre</p><h3>Branches as separate silos</h3><ul><li>Staff covering two centres logged out and back in to switch</li><li>Test rates and doctor lists copied by hand per centre and drifting apart</li><li>No view of samples in transit between centres</li></ul></div>
+      <div class="card pain"><p class="label">Sample → lab</p><h3>Paper in the middle</h3><ul><li>Handwritten TRFs and one barcode per order, not per tube</li><li>Rejections recorded as free text with no recollection trigger</li><li>Analyser values retyped, with no delta or range checks</li></ul></div>
+      <div class="card pain"><p class="label">Reports</p><h3>The last mile was manual</h3><ul><li>Reports printed and collected in person, or emailed one at a time</li><li>Abnormal values not highlighted for patients</li><li>Referring doctors chased the lab by phone</li></ul></div>
+    </div>
+    <blockquote class="quote">"On Monday mornings I have 30 people in line and I'm scrolling past insurance fields nobody uses. I just want to type the phone number and go."<cite>Front office executive, Ameerpet · contextual inquiry</cite></blockquote>
+  </div>
+</section>
+
+<!-- ================= RESEARCH ================= -->
+<section class="s" id="research">
+  <div class="wrap">
+    <div class="s-head"><span class="s-num">03</span><div><p class="label">Research</p><h2>I followed a tube of blood from the counter to the WhatsApp message.</h2></div></div>
+    <div class="cols rv">
+      <div class="card"><p class="label">Contextual inquiry</p><h3>3 centres · 2 days each</h3><p>I shadowed front office, phlebotomy, accessioning and the lab bench during peak hours and timed every step.</p></div>
+      <div class="card"><p class="label">Stakeholder interviews</p><h3>14 interviews</h3><p>Centre heads, pathologists, the lab master owner, sales, accounts and the founder.</p></div>
+      <div class="card"><p class="label">Data &amp; artefacts</p><h3>3 months of orders</h3><p>Order mix, payment modes, rejection reasons and TAT breaches, plus paper TRFs and receipts.</p></div>
+      <div class="card"><p class="label">Competitive scan</p><h3>6 LIMS products</h3><p>Global and Indian LIMS/LIS tools reviewed for patterns in accessioning, result entry and multi-site setup.</p></div>
+    </div>
+
+    <h3 class="label" style="margin-top:64px">Who we designed for · 6 personas, 10 system roles</h3>
+    <div class="cols rv">
+      <div class="card persona"><span class="avatar" style="background:#41d8ff">PS</span><div><h3>Priya · Front office</h3><p class="role">Ameerpet · 120+ patients/day</p></div><dl><dt>Needs</dt><dd>Register returning patients in under 2 minutes; take split payments without maths</dd><dt>Pain</dt><dd>Long forms, duplicate records, discount arguments</dd></dl></div>
+      <div class="card persona"><span class="avatar" style="background:#3ddc97">RM</span><div><h3>Rahul · Phlebotomist</h3><p class="role">Bay 2 · home visits</p></div><dl><dt>Needs</dt><dd>Know exactly which tubes to draw; one scan per tube</dd><dt>Pain</dt><dd>Extra pricks, unclear labels, paper TRFs</dd></dl></div>
+      <div class="card persona"><span class="avatar" style="background:#ffb547">NP</span><div><h3>Neha · Accessioning</h3><p class="role">Vizag processing lab</p></div><dl><dt>Needs</dt><dd>Receive batches fast; reject with a reason that triggers action</dd><dt>Pain</dt><dd>Unlabelled tubes, no transit visibility</dd></dl></div>
+      <div class="card persona"><span class="avatar" style="background:#a78bfa">KR</span><div><h3>Kavya · Lab technician</h3><p class="role">Biochemistry bench</p></div><dl><dt>Needs</dt><dd>Analyser values in automatically; only review what's abnormal</dd><dt>Pain</dt><dd>Retyping, missed deltas, QC in a separate tool</dd></dl></div>
+      <div class="card persona"><span class="avatar" style="background:#ff8fa3">SR</span><div><h3>Dr. Reddy · Pathologist</h3><p class="role">Signs 300+ reports/day</p></div><dl><dt>Needs</dt><dd>See critical values first; sign in one step with a full audit trail</dd><dt>Pain</dt><dd>Report previews that don't match the PDF</dd></dl></div>
+      <div class="card persona"><span class="avatar" style="background:#8ab4ff">AR</span><div><h3>Ananya · Patient</h3><p class="role">Walk-in · WhatsApp first</p></div><dl><dt>Needs</dt><dd>Know when the report is ready and what an abnormal value means</dd><dt>Pain</dt><dd>Calling the lab; travelling back for paper</dd></dl></div>
+    </div>
+
+    <h3 class="label" style="margin-top:64px">Key insights → How might we</h3>
+    <div class="cols rv">
+      <div class="card"><p class="label">Insight 1</p><h3>72% of visits are returning patients</h3><p><b>HMW</b> make search the first action, so creating a patient becomes the exception?</p></div>
+      <div class="card"><p class="label">Insight 2</p><h3>Under 8% of visits need government or insurance IDs</h3><p><b>HMW</b> keep compliance fields available without making everyone scroll past them?</p></div>
+      <div class="card"><p class="label">Insight 3</p><h3>61% of rejections were haemolysis or low volume</h3><p><b>HMW</b> turn a rejection into an automatic, coded recollection instead of a phone call?</p></div>
+      <div class="card"><p class="label">Insight 4</p><h3>Staff think in "my centre, my role", not in modules</h3><p><b>HMW</b> scope every screen to the active centre and role without hiding the bigger picture?</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= IA ================= -->
+<section class="s" id="ia">
+  <div class="wrap">
+    <div class="s-head"><span class="s-num">04</span><div><p class="label">Information architecture</p><h2>Tenant → centre → role → module.</h2></div></div>
+    <div class="prose"><p>The old navigation listed every feature to every user. I rebuilt the IA around the scope a person works in. The <b>tenant</b> owns shared masters, a <b>centre</b> owns its queues and stock, and a <b>role</b> decides which modules appear. Card sorting with 11 staff confirmed the seven top-level modules.</p></div>
+    <div class="diagram rv" role="img" aria-label="Information architecture: Tenant Mr Yoda Labs contains centres; the centre switcher scopes seven modules: Front office, Sample management, Laboratory, Approvals, Report dispatch, Laboratory master, Admin, each with sub-pages.">
+      <svg viewBox="0 0 1180 560" xmlns="http://www.w3.org/2000/svg">
+        <defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#41d8ff"/></marker></defs>
+        <rect x="450" y="10" width="280" height="56" rx="8" fill="#0b2340" stroke="#41d8ff"/>
+        <text x="590" y="35" text-anchor="middle" fill="#eef3fa" font-size="16" font-weight="700">Tenant · Mr Yoda Labs</text>
+        <text x="590" y="54" text-anchor="middle" fill="#8592a8" font-size="11">shared masters · users · billing plan · audit</text>
+        <path d="M590 66V96" stroke="#41d8ff" marker-end="url(#ar)"/>
+        <g font-size="12" fill="#c3cedd" text-anchor="middle">
+          <rect x="250" y="100" width="680" height="50" rx="8" fill="#0a1830" stroke="rgba(120,210,255,.38)" stroke-dasharray="4 4"/>
+          <text x="590" y="122" fill="#eef3fa" font-size="14" font-weight="600">Centre switcher (header) · Ameerpet · Kukatpally · Khammam · Vizag</text>
+          <text x="590" y="140" fill="#8592a8" font-size="11">scopes queues, stock, reports · role decides which modules appear</text>
+        </g>
+        <path d="M590 150V180H90V206M590 180H260V206M590 180H430V206M590 180V206M590 180H760V206M590 180H930V206M590 180H1100V206" stroke="rgba(120,210,255,.45)" fill="none"/>
+        <g font-size="13" font-weight="700" fill="#eef3fa" text-anchor="middle">
+          <rect x="20" y="206" width="140" height="44" rx="6" fill="#0d2a4a" stroke="#41d8ff"/><text x="90" y="233">Front office</text>
+          <rect x="190" y="206" width="140" height="44" rx="6" fill="#0d2a4a" stroke="#41d8ff"/><text x="260" y="233">Sample mgmt</text>
+          <rect x="360" y="206" width="140" height="44" rx="6" fill="#0d2a4a" stroke="#41d8ff"/><text x="430" y="233">Laboratory</text>
+          <rect x="520" y="206" width="140" height="44" rx="6" fill="#0d2a4a" stroke="#41d8ff"/><text x="590" y="233">Approvals</text>
+          <rect x="690" y="206" width="140" height="44" rx="6" fill="#0d2a4a" stroke="#41d8ff"/><text x="760" y="233">Report dispatch</text>
+          <rect x="860" y="206" width="140" height="44" rx="6" fill="#2a2140" stroke="#a78bfa"/><text x="930" y="233">Lab master</text>
+          <rect x="1030" y="206" width="140" height="44" rx="6" fill="#2a2140" stroke="#a78bfa"/><text x="1100" y="233">Admin</text>
+        </g>
+        <g font-size="11.5" fill="#c3cedd">
+          <text x="30" y="280">Work orders dashboard</text><text x="30" y="302">New registration</text><text x="30" y="324">Investigations &amp; packages</text><text x="30" y="346">Payment · links · refunds</text><text x="30" y="368">Receipts · dept slip · TRF</text><text x="30" y="390">Patient reports</text><text x="30" y="412">User-wise collection</text>
+          <text x="200" y="280">Collection queue</text><text x="200" y="302">Home collection</text><text x="200" y="324">Logistics transfer</text><text x="200" y="346">Logistics receive</text><text x="200" y="368">Sample receive (SRA)</text><text x="200" y="390">Reject &amp; recollect</text><text x="200" y="412">Dept receive (DRA)</text>
+          <text x="370" y="280">Worklists by dept</text><text x="370" y="302">Result entry</text><text x="370" y="324">Machine integration</text><text x="370" y="346">QC &amp; calibration</text><text x="370" y="368">Delta &amp; range rules</text><text x="370" y="390">Reruns</text>
+          <text x="530" y="280">My queue</text><text x="530" y="302">Critical values</text><text x="530" y="324">Interpretations</text><text x="530" y="346">Digital signature</text><text x="530" y="368">Amendments</text>
+          <text x="700" y="280">Dispatch queue</text><text x="700" y="302">WhatsApp · SMS · Email</text><text x="700" y="324">Doctor portal</text><text x="700" y="346">Delivery log</text><text x="700" y="368">Print-ready PDF</text>
+          <text x="870" y="280">Tests &amp; panels</text><text x="870" y="302">Reference ranges</text><text x="870" y="324">Rate lists · B2B</text><text x="870" y="346">Doctors &amp; hospitals</text><text x="870" y="368">Containers</text><text x="870" y="390">Report templates</text>
+          <text x="1040" y="280">Centres</text><text x="1040" y="302">Users</text><text x="1040" y="324">Roles &amp; permissions</text><text x="1040" y="346">Analysers</text><text x="1040" y="368">Print templates</text><text x="1040" y="390">Audit log</text>
+        </g>
+        <rect x="20" y="450" width="1150" height="90" rx="8" fill="rgba(65,216,255,.05)" stroke="rgba(120,210,255,.2)"/>
+        <text x="40" y="478" fill="#41d8ff" font-size="11" font-family="JetBrains Mono" letter-spacing="2">10 ROLES MAPPED TO MODULES</text>
+        <text x="40" y="504" fill="#c3cedd" font-size="12.5">Front office · Customer care · Home collection · Laboratory · Laboratory master · Pathologist · Sales · Sales head · DocAccount · Administrator</text>
+        <text x="40" y="526" fill="#8592a8" font-size="11.5">Operational modules (blue) are centre-scoped. Configuration modules (violet) are tenant-scoped, with per-centre overrides.</text>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<!-- ================= FLOW ================= -->
+<section class="s" id="flow">
+  <div class="wrap">
+    <div class="s-head"><span class="s-num">05</span><div><p class="label">End-to-end flow · service blueprint</p><h2>Twelve steps, five roles, one barcode.</h2></div></div>
+    <div class="prose"><p>The blueprint became the team's shared map. Each step has a <b>front-stage</b> action (what the person sees), a <b>system</b> event and a <b>timestamp</b>. Together those make up the chain of custody that NABL audits ask for, and they feed the TAT dashboard automatically.</p></div>
+    <div class="diagram rv" role="img" aria-label="Service blueprint from patient walk-in to report delivery, across front office, sample management, laboratory, approval and dispatch lanes.">
+      <svg viewBox="0 0 1240 470" xmlns="http://www.w3.org/2000/svg">
+        <defs><marker id="ar2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#41d8ff"/></marker></defs>
+        <g font-family="JetBrains Mono" font-size="10" fill="#8592a8" letter-spacing="1.5">
+          <text x="10" y="70">PATIENT</text><text x="10" y="170">STAFF</text><text x="10" y="280">SYSTEM</text><text x="10" y="390">TIMESTAMP</text>
+        </g>
+        <g stroke="rgba(120,200,255,.14)"><path d="M0 110H1240M0 220H1240M0 330H1240"/></g>
+        <g font-size="11.5" text-anchor="middle">
+          <!-- patient lane -->
+          <g fill="#8ab4ff"><rect x="100" y="45" width="120" height="40" rx="20" fill="rgba(138,180,255,.12)" stroke="#8ab4ff"/><text x="160" y="69">Walks in</text>
+          <rect x="430" y="45" width="120" height="40" rx="20" fill="rgba(138,180,255,.12)" stroke="#8ab4ff"/><text x="490" y="69">Gives sample</text>
+          <rect x="1090" y="45" width="130" height="40" rx="20" fill="rgba(138,180,255,.12)" stroke="#8ab4ff"/><text x="1155" y="69">Gets WhatsApp</text></g>
+          <!-- staff lane -->
+          <g fill="#eef3fa">
+            <rect x="80" y="140" width="100" height="56" rx="6" fill="#0d2a4a" stroke="#41d8ff"/><text x="130" y="163">Search /</text><text x="130" y="179">register</text>
+            <rect x="190" y="140" width="100" height="56" rx="6" fill="#0d2a4a" stroke="#41d8ff"/><text x="240" y="163">Pick tests</text><text x="240" y="179">+ pay</text>
+            <rect x="300" y="140" width="100" height="56" rx="6" fill="#0d2a4a" stroke="#41d8ff"/><text x="350" y="163">Print</text><text x="350" y="179">barcodes</text>
+            <rect x="440" y="140" width="100" height="56" rx="6" fill="#103a2e" stroke="#3ddc97"/><text x="490" y="163">Draw +</text><text x="490" y="179">scan tubes</text>
+            <rect x="550" y="140" width="100" height="56" rx="6" fill="#103a2e" stroke="#3ddc97"/><text x="600" y="163">Batch &amp;</text><text x="600" y="179">transfer</text>
+            <rect x="660" y="140" width="100" height="56" rx="6" fill="#103a2e" stroke="#3ddc97"/><text x="710" y="163">Receive /</text><text x="710" y="179">reject</text>
+            <rect x="780" y="140" width="100" height="56" rx="6" fill="#3a2a10" stroke="#ffb547"/><text x="830" y="163">Review</text><text x="830" y="179">flags</text>
+            <rect x="890" y="140" width="100" height="56" rx="6" fill="#2a2140" stroke="#a78bfa"/><text x="940" y="163">Approve</text><text x="940" y="179">+ sign</text>
+            <rect x="1000" y="140" width="100" height="56" rx="6" fill="#2a1a24" stroke="#ff8fa3"/><text x="1050" y="163">Dispatch</text><text x="1050" y="179">(auto)</text>
+          </g>
+          <g stroke="#41d8ff" fill="none" marker-end="url(#ar2)"><path d="M180 168H188M290 168H298M400 168H438M540 168H548M650 168H658M760 168H778M880 168H888M990 168H998M1100 168H1150V88"/><path d="M160 85V138M490 85V138"/></g>
+          <!-- system lane -->
+          <g fill="#c3cedd">
+            <rect x="80" y="245" width="210" height="60" rx="6" fill="rgba(65,216,255,.06)" stroke="rgba(120,210,255,.3)"/><text x="185" y="268">UHID · family match · rate list</text><text x="185" y="286">split payment · discount approval</text>
+            <rect x="300" y="245" width="100" height="60" rx="6" fill="rgba(65,216,255,.06)" stroke="rgba(120,210,255,.3)"/><text x="350" y="268">SIN per tube</text><text x="350" y="286">TRF · receipt</text>
+            <rect x="440" y="245" width="320" height="60" rx="6" fill="rgba(61,220,151,.06)" stroke="rgba(61,220,151,.35)"/><text x="600" y="268">Collection timestamps · batch ID · cold-chain temp</text><text x="600" y="286">coded rejection → recollection SMS</text>
+            <rect x="780" y="245" width="210" height="60" rx="6" fill="rgba(255,181,71,.06)" stroke="rgba(255,181,71,.35)"/><text x="885" y="268">Analyser HL7/ASTM · QC · delta</text><text x="885" y="286">auto-validate normals · e-sign lock</text>
+            <rect x="1000" y="245" width="220" height="60" rx="6" fill="rgba(255,143,163,.06)" stroke="rgba(255,143,163,.35)"/><text x="1110" y="268">WhatsApp/Email/SMS · doctor portal</text><text x="1110" y="286">delivery + read receipts</text>
+          </g>
+          <!-- timestamps -->
+          <g fill="#41d8ff" font-family="JetBrains Mono" font-size="11">
+            <text x="130" y="392">10:42</text><text x="350" y="392">10:44</text><text x="490" y="392">10:49</text><text x="710" y="392">11:58</text><text x="830" y="392">12:31</text><text x="940" y="392">13:06</text><text x="1110" y="392">13:06</text>
+          </g>
+          <path d="M100 420H1220" stroke="rgba(65,216,255,.4)" stroke-dasharray="3 5"/>
+          <text x="660" y="450" fill="#eef3fa" font-size="13" font-weight="600">Walk-in to report delivered: 2 h 24 m (promise: same day 6 PM)</text>
+        </g>
+      </svg>
+    </div>
+    <div class="legend"><span><i style="background:#41d8ff"></i>Front office</span><span><i style="background:#3ddc97"></i>Sample management</span><span><i style="background:#ffb547"></i>Laboratory</span><span><i style="background:#a78bfa"></i>Approval</span><span><i style="background:#ff8fa3"></i>Dispatch</span></div>
+  </div>
+</section>
+
+<!-- ================= DECISIONS ================= -->
+<section class="s" id="decisions">
+  <div class="wrap">
+    <div class="s-head"><span class="s-num">06</span><div><p class="label">Design decisions</p><h2>Eight calls that shaped the product, and what each one cost.</h2></div></div>
+    <div class="decisions">
+      <article class="decision rv"><div><h3>Centre switcher in the global header</h3><p>Multi-centre staff switch with one click. Open work is saved as a draft and the active centre colours the header, so nobody bills to the wrong branch.</p></div><div class="tr"><p><b class="ok">Why</b>Staff covering two centres were logging out and in up to 15 times a day.</p><p><b>Trade-off</b>We needed a strong "you are in Vizag" signal. A persistent colour dot plus a confirm step on cross-centre billing solved it.</p></div></article>
+      <article class="decision rv"><div><h3>Search before create</h3><p>The registration step opens on a mobile-number search. Family members on the same number appear as cards, and "new patient" is the secondary action.</p></div><div class="tr"><p><b class="ok">Why</b>72% of visits are returning patients, and the legacy flow created duplicates that broke result history and delta checks.</p><p><b>Trade-off</b>One extra step for first-timers, which we accepted for clean records.</p></div></article>
+      <article class="decision rv"><div><h3>Progressive disclosure for compliance IDs</h3><p>9 required fields up front. SRF, ICMR, ESIC/CGHS/ECHS, PureHealth and Passport sit behind "+ Add IDs" and open automatically for panels that need them.</p></div><div class="tr"><p><b class="ok">Why</b>Under 8% of visits need these fields, but 100% of staff scrolled past them.</p><p><b>Trade-off</b>We had to make sure the IDs were never forgotten. The B2B or government rate list makes them required automatically.</p></div></article>
+      <article class="decision rv"><div><h3>Tests grouped by container</h3><p>The investigation picker shows which tube each test needs and merges shared tubes. Labels print per tube (SIN-A, SIN-B), not per order.</p></div><div class="tr"><p><b class="ok">Why</b>One barcode per order caused mix-ups and extra pricks. Now 3 tests can mean 2 tubes.</p><p><b>Trade-off</b>Lab master data needed container mapping first, so we added a migration step to the rollout plan.</p></div></article>
+      <article class="decision rv"><div><h3>Payment states as a shared language</h3><p>Full paid · Partial · Unpaid · Credit · Edited · Refunded appear as chips everywhere: the dashboard, collection queue and reports. Discounts above policy need a reason and an approver.</p></div><div class="tr"><p><b class="ok">Why</b>Accounts and the front desk argued over status, and discount leakage was invisible.</p><p><b>Trade-off</b>Approvals add friction, so we let centre heads approve from a notification in one tap.</p></div></article>
+      <article class="decision rv"><div><h3>Coded rejections that trigger action</h3><p>At sample receive, rejection uses 6 coded reasons. Each one sends the patient a recollection SMS with a slot, keeps the bill valid and logs the cause per phlebotomist.</p></div><div class="tr"><p><b class="ok">Why</b>Free-text rejections meant no follow-up and no learning loop.</p><p><b>Trade-off</b>An "Other" reason was requested. We allowed it with a required note and review it monthly.</p></div></article>
+      <article class="decision rv"><div><h3>Exception-first result entry</h3><p>Analyser values flow in through machine integration. Normal values auto-validate, and the screen highlights only out-of-range and delta-check failures alongside QC status.</p></div><div class="tr"><p><b class="ok">Why</b>Technicians spent most of their time confirming values that were fine.</p><p><b>Trade-off</b>Pathologists asked for full control, so the auto-validation rules are configurable per test in the lab master.</p></div></article>
+      <article class="decision rv"><div><h3>Delivery preferences captured at the counter</h3><p>The patient picks WhatsApp, Email or SMS at registration. On approval the report dispatches automatically, abnormal values are called out in plain language, and the doctor gets a copy.</p></div><div class="tr"><p><b class="ok">Why</b>The last mile took 3–4 hours of manual work and drove most inbound calls.</p><p><b>Trade-off</b>Privacy. We added explicit opt-in, DOB-protected PDFs, expiring links and a delivery log.</p></div></article>
+    </div>
+  </div>
+</section>
+
+<!-- ================= PROTOTYPE ================= -->
+<section class="s" id="prototype">
+  <div class="wrap">
+    <div class="s-head"><span class="s-num">07</span><div><p class="label">Interactive prototype</p><h2>Walk the whole journey yourself.</h2></div></div>
+    <div class="prose"><p>Click the <b>glowing button</b> on each screen to move to the next step, or jump around with the list. You can also open the <b>centre switcher</b> in the header. Arrow keys work too.</p></div>
+    <div class="proto">
+      <nav class="steps" id="steps" aria-label="Prototype steps"></nav>
+      <div class="stage-col">
+        <div class="stage-bar"><div><h3 id="stageTitle"></h3><p id="stageDesc"></p></div><div class="stage-ctrl"><button class="pill" id="prevStep">← Prev</button><button class="pill solid" id="nextStep">Next →</button></div></div>
+        <div class="device"><div class="device-top"><i></i><i></i><i></i><span id="stageUrl"></span></div><div class="screen" id="stage"></div></div>
+        <p class="hintbox"><b>Tip ·</b> the flow follows one real order, MYD975 for Ananya Rao, from the Ameerpet counter to the Vizag lab and back to her phone.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= SCREENS ================= -->
+<section class="s" id="screens">
+  <div class="wrap">
+    <div class="s-head"><span class="s-num">08</span><div><p class="label">Revamped screens</p><h2>Every module, rebuilt on one system.</h2></div></div>
+    <div class="ba-grid rv">
+      <div class="ba-col"><h3>Before</h3><ul><li>Feature-based sidebar shows every module to every role</li><li>52-field registration with no patient search</li><li>One barcode per order, paper TRF</li><li>Free-text rejection, retyped analyser values</li><li>Reports printed and collected in person</li><li>A separate login for every branch</li></ul></div>
+      <div class="ba-col after"><h3>After</h3><ul><li>Role-scoped rail plus a centre switcher in the header</li><li>Search-first, 9 required fields, IDs on demand</li><li>Tube-level SIN labels, digital TRF, collection queue</li><li>Coded rejections and machine-integrated, exception-first results</li><li>Auto-dispatch to WhatsApp, Email and the doctor portal</li><li>One tenant, many centres, shared masters</li></ul></div>
+    </div>
+    <div class="gallery">
+      <figure class="shot rv"><div class="device"><div class="device-top"><i></i><i></i><i></i><span>/login</span></div><div class="screen" data-screen="login"></div></div><figcaption>Role and centre aware sign-in<span>Access</span></figcaption></figure>
+      <figure class="shot rv"><div class="device"><div class="device-top"><i></i><i></i><i></i><span>/front-office/register</span></div><div class="screen" data-screen="register"></div></div><figcaption>Search-first registration<span>Front office</span></figcaption></figure>
+      <figure class="shot rv"><div class="device"><div class="device-top"><i></i><i></i><i></i><span>/front-office/investigations</span></div><div class="screen" data-screen="tests"></div></div><figcaption>Investigations grouped by container<span>Front office</span></figcaption></figure>
+      <figure class="shot rv"><div class="device"><div class="device-top"><i></i><i></i><i></i><span>/front-office/payment</span></div><div class="screen" data-screen="payment"></div></div><figcaption>Split payment with live balance<span>Front office</span></figcaption></figure>
+      <figure class="shot rv"><div class="device"><div class="device-top"><i></i><i></i><i></i><span>/front-office/MYD975</span></div><div class="screen" data-screen="barcode"></div></div><figcaption>Tube labels and print-ready receipt<span>Front office</span></figcaption></figure>
+      <figure class="shot rv"><div class="device"><div class="device-top"><i></i><i></i><i></i><span>/samples/collection</span></div><div class="screen" data-screen="collect"></div></div><figcaption>Collection queue with tube scan<span>Sample mgmt</span></figcaption></figure>
+      <figure class="shot rv"><div class="device"><div class="device-top"><i></i><i></i><i></i><span>/samples/receive</span></div><div class="screen" data-screen="receive"></div></div><figcaption>Sample receive with coded rejection<span>Sample mgmt</span></figcaption></figure>
+      <figure class="shot rv"><div class="device"><div class="device-top"><i></i><i></i><i></i><span>/lab/results</span></div><div class="screen" data-screen="results"></div></div><figcaption>Machine-integrated result entry<span>Laboratory</span></figcaption></figure>
+      <figure class="shot rv"><div class="device"><div class="device-top"><i></i><i></i><i></i><span>/approvals</span></div><div class="screen" data-screen="approve"></div></div><figcaption>Pathologist approval and e-sign<span>Approvals</span></figcaption></figure>
+      <figure class="shot rv"><div class="device"><div class="device-top"><i></i><i></i><i></i><span>/dispatch/MYD975</span></div><div class="screen" data-screen="dispatch"></div></div><figcaption>Multichannel report dispatch<span>Dispatch</span></figcaption></figure>
+      <figure class="shot rv"><div class="device"><div class="device-top"><i></i><i></i><i></i><span>WhatsApp</span></div><div class="screen" data-screen="patient"></div></div><figcaption>Report on the patient's phone<span>Patient</span></figcaption></figure>
+      <figure class="shot rv"><div class="device"><div class="device-top"><i></i><i></i><i></i><span>/admin/tenant</span></div><div class="screen" data-screen="admin"></div></div><figcaption>Tenant, centres and role matrix<span>Admin</span></figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<!-- ================= DESIGN SYSTEM ================= -->
+<section class="s" id="system">
+  <div class="wrap">
+    <div class="s-head"><span class="s-num">09</span><div><p class="label">Design system</p><h2>Built for density, built for 8-hour shifts.</h2></div></div>
+    <div class="prose"><p>Lab staff look at tables all day, so the system is tuned for <b>scannable density</b>: 30 px table headers, 38 px rows, tabular numerals and colour that always carries meaning (status, flags, sample type). Every colour pair passes <b>WCAG 2.2 AA</b>, and status never relies on colour alone.</p></div>
+    <div class="ds rv">
+      <div class="card"><p class="label">Colour · semantic</p>
+        <div class="swatches">
+          <div class="sw d" style="background:#1d5bd8">Primary</div><div class="sw" style="background:#eaf1ff">P-50</div><div class="sw d" style="background:#0e9f8e">Success</div><div class="sw" style="background:#e3f6f3">S-50</div>
+          <div class="sw d" style="background:#c97a06">Warning</div><div class="sw" style="background:#fff4df">W-50</div><div class="sw d" style="background:#d23c3c">Critical</div><div class="sw" style="background:#fdeaea">C-50</div>
+          <div class="sw d" style="background:#6c4ad6">Machine</div><div class="sw d" style="background:#142033">Ink</div><div class="sw d" style="background:#4a5870">Ink-2</div><div class="sw" style="background:#f4f6fa">Canvas</div>
+        </div></div>
+      <div class="card typescale"><p class="label">Type · Saira + JetBrains Mono</p>
+        <p style="font-size:1.5rem;font-weight:700">Page title <span>20 / 700</span></p><p style="font-size:1.05rem;font-weight:700">Panel title <span>13.5 / 700</span></p><p>Body &amp; table <span>12–13 / 400</span></p><p style="font-size:.8rem;letter-spacing:.06em;text-transform:uppercase">Table header <span>10.5 / 600 caps</span></p><p style="font-family:var(--mono);font-size:.82rem">SIN 10924936-A <span>IDs · mono</span></p></div>
+      <div class="card"><p class="label">Spacing &amp; density</p>
+        <div class="spacing"><div>Table header 30</div><i style="width:30%"></i><div>Table row 38</div><i style="width:38%"></i><div>Input 34</div><i style="width:34%"></i><div>Page margin 60</div><i style="width:60%"></i><div>Section gap 40</div><i style="width:40%"></i><div>Card gap 25</div><i style="width:25%"></i></div></div>
+      <div class="card"><p class="label">Components · 64 in library</p>
+        <p>Buttons, inputs, segmented controls, status chips, KPI tiles, data table, filter chips, stepper, tube card, scan box, reason picker, channel toggle, receipt and report templates, permission matrix, toast, centre switcher.</p>
+        <div class="comp-row"><span class="pill">Full paid</span><span class="pill">Partial</span><span class="pill">Critical</span><span class="pill">Machine</span></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= IMPACT ================= -->
+<section class="s" id="impact">
+  <div class="wrap">
+    <div class="s-head"><span class="s-num">10</span><div><p class="label">Impact · business goals in numbers</p><h2>Faster counters, cleaner samples, fewer calls.</h2></div></div>
+    <div class="stats rv">
+      <div class="stat"><b>−68<small>%</small></b><p class="ba"><s>6 m 30 s</s> → <i>2 m 04 s</i></p><p>Time to register a patient and create a work order</p></div>
+      <div class="stat"><b>−63<small>%</small></b><p class="ba"><s>38 clicks</s> → <i>14 clicks</i></p><p>Clicks from "new order" to printed barcodes</p></div>
+      <div class="stat"><b>2<small>×</small></b><p class="ba"><s>9 / hr</s> → <i>18+ / hr</i></p><p>Registrations per counter at peak, with no extra headcount</p></div>
+      <div class="stat"><b>&lt;2<small>%</small></b><p class="ba"><s>4.8%</s> → <i>target under 2%</i></p><p>Sample rejection rate, via tube-level labels and coded reasons</p></div>
+      <div class="stat"><b>&lt;1<small>%</small></b><p class="ba"><s>3.1%</s> → <i>target under 1%</i></p><p>Billing leakage, via discount approvals and audit trail</p></div>
+      <div class="stat"><b>−60<small>%</small></b><p class="ba"><s>~140 / day</s> → <i>target ~55</i></p><p>"Is my report ready?" calls, via proactive WhatsApp</p></div>
+      <div class="stat"><b>4<small>hrs</small></b><p class="ba"><s>3 days</s> → <i>half a day</i></p><p>To onboard a new centre on the shared tenant</p></div>
+      <div class="stat"><b>81<small>SUS</small></b><p class="ba"><s>52</s> → <i>81</i></p><p>System Usability Scale, legacy vs new prototype (n = 12)</p></div>
+    </div>
+    <p class="note">Measured: registration time, clicks and SUS (moderated sessions on the prototype, 12 staff, 3 centres, same task script for legacy and new). Targets: rejection rate, leakage, call volume and onboarding time are business goals agreed with leadership and tracked on the TAT dashboard after rollout.</p>
+  </div>
+</section>
+
+<!-- ================= A11Y & COMPLIANCE ================= -->
+<section class="s" id="compliance">
+  <div class="wrap">
+    <div class="s-head"><span class="s-num">11</span><div><p class="label">Accessibility, privacy &amp; compliance</p><h2>Health data deserves a higher bar.</h2></div></div>
+    <div class="cols rv">
+      <div class="card"><p class="label">Accessibility</p><h3>WCAG 2.2 AA</h3><ul><li>Status shown as colour plus text plus icon</li><li>Full keyboard flow for the front desk (scanner and keyboard only)</li><li>Focus states, 34 px minimum targets, NVDA tested</li></ul></div>
+      <div class="card"><p class="label">Privacy</p><h3>Privacy by design</h3><ul><li>Role and centre scoped data access</li><li>DOB-protected PDFs and expiring report links</li><li>Explicit WhatsApp opt-in captured at registration</li></ul></div>
+      <div class="card"><p class="label">Lab quality</p><h3>NABL-ready traceability</h3><ul><li>Timestamped chain of custody per tube</li><li>E-signature with PIN, locked results, amended reports</li><li>QC and calibration visible at result entry</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= LEARNINGS ================= -->
+<section class="s" id="learnings">
+  <div class="wrap">
+    <div class="s-head"><span class="s-num">12</span><div><p class="label">Reflection</p><h2>What I'd tell the next designer on a LIMS.</h2></div></div>
+    <div class="cols rv">
+      <div class="card"><p class="label">01</p><h3>Follow the sample, not the sitemap</h3><p>The blueprint built around one tube of blood did more for alignment than any module spec. Engineers, lab staff and leadership finally shared one picture.</p></div>
+      <div class="card"><p class="label">02</p><h3>Density is a feature</h3><p>Pro users wanted more on screen, not less. The work was making dense screens scannable, not making them sparse.</p></div>
+      <div class="card"><p class="label">03</p><h3>Multi-tenancy is a UX problem</h3><p>"Which centre am I in?" is a safety question. Scope has to stay visible on every screen.</p></div>
+      <div class="card"><p class="label">Next</p><h3>What's coming</h3><p>An AI-assisted test recommender from the doctor's prescription photo, a patient app with report trends, and predictive TAT alerts for centre heads.</p></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div class="next">
+      <div><p class="label">Thanks for reading</p><h2>Let's build <em>what's next.</em></h2></div>
+      <div class="cta"><a class="pill solid" href="mailto:jennaysaikiran@gmail.com">Say hello</a><a class="pill" href="https://www.behance.net/jennaysai" target="_blank" rel="noopener">Behance ↗</a><a class="pill" href="../../index.html">← Portfolio</a></div>
+    </div>
+    <small>© 2026 Saikiran Jennay · Mr Yoda LIMS case study. Patient names and figures in the screens are sample data.</small>
+  </div>
+</footer>
+
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Screen preview">
+  <button class="lb-close" id="lbClose">Close ✕</button>
+  <div class="device"><div class="device-top"><i></i><i></i><i></i><span>Mr Yoda LIMS</span></div><div class="screen" id="lbScreen"></div></div>
+</div>
+
+<script src="screens.js"></script>
+<script>
+  // reveal on scroll + reading progress + active toc
+  const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .12 });
+  document.querySelectorAll('.rv').forEach((el) => io.observe(el));
+  const bar = document.getElementById('readbar');
+  const links = [...document.querySelectorAll('.toc a')];
+  const secs = links.map((a) => document.querySelector(a.getAttribute('href')));
+  addEventListener('scroll', () => {
+    const h = document.documentElement; bar.style.width = (h.scrollTop / (h.scrollHeight - h.clientHeight) * 100) + '%';
+    let k = -1; secs.forEach((s, i) => { if (s && s.getBoundingClientRect().top < 140) k = i; });
+    links.forEach((a, i) => a.classList.toggle('on', i === k));
+  }, { passive: true });
+</script>
+</body>
+</html>
