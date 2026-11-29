@@ -181,6 +181,47 @@ function bulletList(items, w, color, size) {
   return l;
 }
 
+// halftone dot field (FlowDesk-style chapter backdrop)
+function dots(w, h, gap, color, maxOpacity) {
+  const f = figma.createFrame(); f.name = 'Halftone'; f.resize(w, h); f.fills = []; f.clipsContent = true;
+  const cols = Math.ceil(w / gap), rows = Math.ceil(h / gap);
+  for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) {
+    const v = Math.max(0, 1 - Math.hypot(c / cols - 0.78, (r / rows - 0.15) * 0.8) * 1.35);
+    if (v < 0.06) continue;
+    const s = 2 + v * 6;
+    const d = figma.createEllipse(); d.resize(s, s);
+    d.x = c * gap + (gap - s) / 2; d.y = r * gap + (gap - s) / 2;
+    d.fills = solid(color, maxOpacity * v);
+    f.appendChild(d);
+  }
+  return f;
+}
+// chapter divider board: giant title on halftone
+function chapter(num, title, sub) {
+  const s = section('Chapter ' + num + ' · ' + title, K.night, { pt: 220, pb: 160, gap: 24, clip: true });
+  const d = dots(W, 620, 30, K.violet, 0.95);
+  s.insertChild(0, d); d.layoutPositioning = 'ABSOLUTE'; d.x = 0; d.y = 0;
+  s.appendChild(T('CHAPTER ' + num, 16, 'Semi Bold', K.aqua, { ls: 16 }));
+  s.appendChild(T(title, 160, 'Bold', K.white, { lh: 100, ls: -4 }));
+  if (sub) s.appendChild(T(sub, 24, 'Regular', K.dimText, { w: 960 }));
+  return s;
+}
+// numbered annotation callout
+function callout(n, txt, w, dark) {
+  const r = AL('HORIZONTAL', { w, gap: 14, pad: [14, 18], radius: 16, fill: dark ? K.ink : K.white, stroke: dark ? null : K.line, align: 'CENTER' });
+  const b = AL('HORIZONTAL', { align: 'CENTER', justify: 'CENTER' }); b.resize(32, 32); b.primaryAxisSizingMode = 'FIXED'; b.counterAxisSizingMode = 'FIXED';
+  b.cornerRadius = 16; b.fills = solid(K.aqua); b.appendChild(T(String(n), 15, 'Bold', K.night));
+  add(r, b, T(txt, 16, 'Medium', dark ? K.white : K.text, { w: w - 36 - 32 - 14 }));
+  return r;
+}
+// text with one highlighted phrase
+function highlight(str, phrase, size, base, hi, w) {
+  const t = T(str, size, 'Semi Bold', base, { w, lh: 125 });
+  const i = str.indexOf(phrase);
+  if (i >= 0) t.setRangeFills(i, i + phrase.length, solid(hi));
+  return t;
+}
+
 // =====================================================================
 async function build() {
   for (const s of ['Regular', 'Medium', 'Semi Bold', 'Bold', 'Extra Bold']) await figma.loadFontAsync({ family: 'Inter', style: s });
@@ -241,6 +282,27 @@ async function build() {
     s.appendChild(row);
     // crop the bottom of the phones for a cinematic cover
     row.clipsContent = true; row.counterAxisSizingMode = 'FIXED'; row.resize(CW, 560);
+  }
+
+  // ---------------------------------------------------------------- 00b TL;DR (problem | solution + results)
+  {
+    const s = section('00b · TL;DR', K.night, { pt: 120, pb: 120, gap: 64 });
+    const split = AL('HORIZONTAL', { w: CW, gap: 0 });
+    const hw = (CW - 1) / 2;
+    const pcol = AL('VERTICAL', { w: hw, gap: 16, pad: [0, 80, 0, 0] });
+    add(pcol, T('PROBLEM', 14, 'Bold', K.red, { ls: 14 }),
+      T('Families own a watch, a ring, a BP cuff and a kids tracker — and open four apps to read them. They get numbers, not answers, and stop checking within weeks.', 24, 'Regular', K.dimText, { w: hw - 80, lh: 145 }));
+    const div = figma.createRectangle(); div.resize(1, 220); div.fills = solid(K.white, 0.15);
+    const scol = AL('VERTICAL', { w: hw, gap: 16, pad: [0, 0, 0, 80] });
+    add(scol, T('SOLUTION', 14, 'Bold', K.green, { ls: 14 }),
+      T('SAM — one voice agent on top of every device. Ask in plain words, get plain answers, manage the whole household and earn credits for healthy habits.', 24, 'Regular', K.white, { w: hw - 80, lh: 145 }));
+    add(split, pcol, div, scol);
+    s.appendChild(split);
+    const row = AL('HORIZONTAL', { w: CW, gap: 24 });
+    const w = colW(4, 24);
+    [['94%', 'onboarding task success', 'Validation'], ['1m 25s', 'to connect a first device', 'Connection'], ['86', 'System Usability Scale', 'Usability'], ['12+', 'device types, one conversation', 'Ecosystem']]
+      .forEach(([n, l, tag]) => { const c = card(w, { fill: K.indigo, pad: 32, gap: 10, stroke: K.ink2 }); add(c, pill(tag, K.ink2, K.aqua, { size: 12, ls: 8 }), T(n, 64, 'Extra Bold', K.white), T(l, 18, 'Medium', K.dimText, { w: w - 64 })); row.appendChild(c); });
+    s.appendChild(row); equalize(row);
   }
 
   // ---------------------------------------------------------------- 01 OVERVIEW
@@ -306,6 +368,8 @@ async function build() {
     s.appendChild(row); equalize(row);
   }
 
+  chapter('01', 'User Research', 'Before drawing a single screen, we listened — to families, seniors, athletes and the stakeholders building SAM.');
+
   // ---------------------------------------------------------------- 04 RESEARCH
   {
     const s = section('04 · Research', K.paper);
@@ -320,8 +384,9 @@ async function build() {
     const stats = AL('HORIZONTAL', { w: CW, gap: 24 });
     const sw = colW(4, 24);
     [[0.72, '72%', 'use 2+ health devices, but check each one in a separate app'], [0.64, '64%', 'stopped using a health app within 3 months'], [0.58, '58%', 'of users aged 50+ prefer speaking over typing'], [0.81, '81%', 'would share more data if privacy and rewards were clear']]
-      .forEach(([p, l, d]) => { const c = card(sw, { pad: 32, gap: 20 }); c.counterAxisAlignItems = 'MIN'; add(c, ring(140, p, K.violet, l, null, false), T(d, 18, 'Medium', K.text, { w: sw - 64 })); stats.appendChild(c); });
+      .forEach(([p, l, d], i) => { const c = card(sw, { pad: 32, gap: 20 }); c.counterAxisAlignItems = 'MIN'; add(c, pill(['Fragmentation', 'Retention', 'Accessibility', 'Trust'][i], K.soft, K.violet, { size: 12, ls: 8 }), ring(140, p, K.violet, l, null, false), T(d, 18, 'Medium', K.text, { w: sw - 64 })); stats.appendChild(c); });
     s.appendChild(stats); equalize(stats);
+    s.appendChild(T('Where these numbers come from: SAMpatee discovery survey (n=150) and 12 moderated interviews, 2026. Secondary research from public digital-health reports was used to frame questions.', 14, 'Regular', K.muted, { w: CW }));
 
     s.appendChild(T('Voices from interviews', 32, 'Bold', K.text));
     const qs = AL('HORIZONTAL', { w: CW, gap: 24 });
@@ -369,6 +434,7 @@ async function build() {
   {
     const s = section('06 · Personas', K.paper);
     header(s, '06', 'User personas', 'Three people, one companion', 'Personas built from interview clusters. They kept the team honest about accessibility, family use and motivation.');
+    s.appendChild(highlight('Families own a dozen health and home devices, yet nobody can answer the one question that matters — is everyone okay today?', 'is everyone okay today?', 44, K.text, K.violet, 1400));
     const row = AL('HORIZONTAL', { w: CW, gap: 32 });
     const w = colW(3, 32);
     const personas = [
@@ -456,6 +522,8 @@ async function build() {
     s.appendChild(grid);
   }
 
+  chapter('02', 'Information Architecture', 'How households, people, devices and one AI agent fit together — and who is allowed to see what.');
+
   // ---------------------------------------------------------------- 09 IA
   {
     const s = section('09 · Information architecture', K.paper, { gap: 48 });
@@ -481,10 +549,109 @@ async function build() {
     s.appendChild(cols);
   }
 
-  // ---------------------------------------------------------------- 10 USER FLOWS
+  // ---------------------------------------------------------------- 10 MULTI-USER / MULTI-TENANT MODEL
   {
-    const s = section('10 · User flows', K.night, { gap: 56 });
-    header(s, '10', 'User flows', 'Every journey, end to end', 'Five core flows cover the full product. Each one can be completed by voice or by tap — SAM answers inside the same chat, so users never lose context.', true);
+    const s = section('10 · Multi-user model', K.white);
+    header(s, '10', 'Multi-user & multi-tenant model', 'Every household is its own tenant', 'SAMpatee serves many households on one platform. Each household is an isolated tenant with its own members, devices, credits and subscription. Inside it, roles decide who can see health data, control devices or pay — and personal health data stays private unless the owner shares it.');
+    const two = AL('HORIZONTAL', { w: CW, gap: 32, align: 'MIN' });
+    const lw = 620, rw = CW - lw - 32;
+
+    // tenant diagram
+    const diag = card(lw, { fill: K.night, pad: 40, gap: 20 });
+    diag.appendChild(pill('SAMpatee platform · shared AI + rewards services', grad([K.violet, K.purple], 'h'), K.white, { size: 15, px: 20, py: 12 }));
+    diag.appendChild(T('↓  isolated per household', 15, 'Medium', K.dimText));
+    const tenants = [
+      ['Sharma household', [['Priya', 'Owner'], ['Rahul', 'Admin'], ['Aarav, 9', 'Child'], ['Nani', 'Caregiver view']], 'Ring · Kids tracker · 6 home devices'],
+      ['Kumar household', [['Ramesh', 'Owner'], ['Vikram (son)', 'Caregiver']], 'Apple Watch · BP monitor'],
+    ];
+    tenants.forEach(([name, members, devs]) => {
+      const t = card(lw - 80, { fill: K.indigo, pad: 24, gap: 12, radius: 18, stroke: K.ink2 });
+      add(t, T('TENANT', 12, 'Bold', K.aqua, { ls: 12 }), T(name, 22, 'Bold', K.white));
+      const m = AL('HORIZONTAL', { w: lw - 128, gap: 8, wrap: true, wrapGap: 8 });
+      members.forEach(([n, r]) => m.appendChild(pill(n + ' · ' + r, K.ink2, K.white, { size: 13, style: 'Medium' })));
+      add(t, m, T('Devices: ' + devs, 14, 'Regular', K.dimText, { w: lw - 128 }));
+      diag.appendChild(t);
+    });
+    diag.appendChild(T('Health data private by default · sharing is opt-in per metric · credits & billing scoped to the household', 14, 'Medium', K.dimText, { w: lw - 80 }));
+
+    // permission matrix
+    const roles = ['Owner', 'Admin', 'Member', 'Child', 'Caregiver'];
+    const perms = [
+      ['View own health data', [2, 2, 2, 2, 2]],
+      ['View family dashboard', [2, 2, 1, 0, 1]],
+      ['Receive health alerts for others', [2, 1, 0, 0, 2]],
+      ['Add / remove devices', [2, 2, 1, 0, 0]],
+      ['Control household devices', [2, 2, 2, 1, 0]],
+      ['Invite / remove users', [2, 1, 0, 0, 0]],
+      ['Redeem rewards', [2, 2, 2, 1, 0]],
+      ['Manage subscription & billing', [2, 0, 0, 0, 0]],
+    ];
+    const fw = 300, cw2 = Math.floor((rw - fw) / roles.length);
+    const tbl = AL('VERTICAL', { w: rw, radius: 24, fill: K.paper, clip: true });
+    const hr = AL('HORIZONTAL', { w: rw, fill: K.night, pad: [20, 0] });
+    const h0 = AL('VERTICAL', { w: fw, pad: [0, 28] }); h0.appendChild(T('Permission', 15, 'Bold', K.white)); hr.appendChild(h0);
+    roles.forEach((r) => { const c = AL('VERTICAL', { w: cw2, align: 'CENTER' }); c.appendChild(T(r, 15, 'Bold', K.white)); hr.appendChild(c); });
+    tbl.appendChild(hr);
+    const sym = [['—', K.muted], ['◐', K.gold], ['●', K.green]];
+    perms.forEach(([p, v], i) => {
+      const r = AL('HORIZONTAL', { w: rw, pad: [16, 0], fill: i % 2 ? K.paper : K.white, align: 'CENTER' });
+      const fc = AL('VERTICAL', { w: fw, pad: [0, 28] }); fc.appendChild(T(p, 16, 'Medium', K.text, { w: fw - 56 })); r.appendChild(fc);
+      v.forEach((x) => { const c = AL('VERTICAL', { w: cw2, align: 'CENTER' }); c.appendChild(T(sym[x][0], 22, 'Bold', sym[x][1])); r.appendChild(c); });
+      tbl.appendChild(r);
+    });
+    const rcol = AL('VERTICAL', { w: rw, gap: 14 });
+    add(rcol, tbl, T('●  Allowed      ◐  Limited / with consent      —  Not allowed', 14, 'Medium', K.muted));
+    add(two, diag, rcol);
+    s.appendChild(two);
+
+    const why = AL('HORIZONTAL', { w: CW, gap: 24 });
+    const ww = colW(3, 24);
+    [['Role-aware home', 'Owners see the family dashboard first; children see their own quests and a simplified, voice-only SAM.'],
+      ['Consent, not surveillance', 'Caregivers get alerts only for metrics the person chose to share — never raw data by default.'],
+      ['Switch without logging out', 'Users who belong to two households (e.g. Vikram) switch tenant from Profile; SAM always says which household it is acting in.']]
+      .forEach(([t, d]) => { const c = card(ww, { fill: K.paper, pad: 32, gap: 10 }); add(c, T(t, 22, 'Bold', K.text), T(d, 16, 'Regular', K.muted, { w: ww - 64 })); why.appendChild(c); });
+    s.appendChild(why); equalize(why);
+  }
+
+  // ---------------------------------------------------------------- 11 DEVICE ECOSYSTEM
+  {
+    const s = section('11 · Device ecosystem', K.night);
+    header(s, '11', 'Device ecosystem & connection', 'From twelve device types to one conversation', 'Wearables, medical monitors and smart-home devices connect through health platforms and an IoT hub. SAM normalises the data, reasons over it and talks back — so the user never has to know which brand or protocol a reading came from.', true);
+    const row = AL('HORIZONTAL', { w: CW, gap: 16, align: 'CENTER' });
+    const colw = Math.floor((CW - 3 * 30 - 6 * 16) / 4);
+    const cols = [
+      ['1 · Sources', K.aqua, ['Apple Watch / smartwatch', 'Health ring', 'Blood-pressure monitor', 'Kids tracker', 'Lights · cameras · TV · plugs']],
+      ['2 · Connect', K.purple, ['Apple HealthKit', 'Android Health Connect', 'Vendor cloud APIs (OAuth)', 'Smart-home hub (Wi-Fi / BLE / Matter)']],
+      ['3 · SAM AI core', K.violet, ['Normalise & de-duplicate readings', 'Trends, scores & anomaly flags', 'Voice NLU + conversation memory', 'Household roles & consent rules']],
+      ['4 · Experiences', K.green, ['Today’s Health rings', 'Voice & chat answers', 'Alerts to caregivers', 'Quests & credits']],
+    ];
+    cols.forEach(([t, col, items], i) => {
+      if (i) row.appendChild(T('→', 30, 'Bold', K.dimText));
+      const c = card(colw, { fill: K.indigo, pad: 24, gap: 12, stroke: K.ink2 });
+      const bar = figma.createRectangle(); bar.resize(colw - 48, 4); bar.cornerRadius = 2; bar.fills = solid(col);
+      add(c, bar, T(t, 20, 'Bold', K.white));
+      items.forEach((it) => { const b = AL('VERTICAL', { w: colw - 48, pad: [12, 14], radius: 12, fill: K.ink }); b.appendChild(T(it, 15, 'Medium', K.white, { w: colw - 76 })); c.appendChild(b); });
+      row.appendChild(c);
+    });
+    s.appendChild(row);
+    s.appendChild(T('Connection states — designed, not left to chance', 30, 'Bold', K.white));
+    const st = AL('HORIZONTAL', { w: CW, gap: 20 });
+    const sw = colW(5, 20);
+    [['Searching', K.aqua, 'Pulsing radar + “Make sure your device is nearby and charged.”'],
+      ['Pairing', K.purple, 'Step indicator, SAM narrates each step by voice.'],
+      ['Syncing', K.gold, 'Live % per data type so users know it is working.'],
+      ['Connected', K.green, 'Confirmation + what SAM can now tell you + credits earned.'],
+      ['Needs attention', K.red, 'Offline, low battery or permission revoked — one-tap fix, never a dead end.']]
+      .forEach(([t, col, d]) => { const c = card(sw, { fill: K.indigo, pad: 28, gap: 12, stroke: K.ink2 }); const dot = figma.createEllipse(); dot.resize(14, 14); dot.fills = solid(col); add(c, dot, T(t, 20, 'Bold', K.white), T(d, 15, 'Regular', K.dimText, { w: sw - 56 })); st.appendChild(c); });
+    s.appendChild(st); equalize(st);
+  }
+
+  chapter('03', 'User Flow', 'Every journey mapped step by step — from first launch to managing the whole household by voice.');
+
+  // ---------------------------------------------------------------- 12 USER FLOWS
+  {
+    const s = section('12 · User flows', K.night, { gap: 56 });
+    header(s, '12', 'User flows', 'Every journey, end to end', 'Five core flows cover the full product. Each one can be completed by voice or by tap — SAM answers inside the same chat, so users never lose context.', true);
     const node = (txt, kind) => {
       const styles = {
         start: [K.aqua, K.night], screen: [K.ink2, K.white], decision: [K.gold, K.night], reward: [K.green, K.night], voice: [K.purple, K.white],
@@ -519,10 +686,10 @@ async function build() {
     s.appendChild(legend);
   }
 
-  // ---------------------------------------------------------------- 11 PRINCIPLES
+  // ---------------------------------------------------------------- 13 PRINCIPLES
   {
-    const s = section('11 · Design principles', K.white);
-    header(s, '11', 'Design principles', 'Five rules every screen had to pass');
+    const s = section('13 · Design principles', K.white);
+    header(s, '13', 'Design principles', 'Five rules every screen had to pass');
     const row = AL('HORIZONTAL', { w: CW, gap: 20 });
     const w = colW(5, 20);
     [['🎙', 'Voice first, tap always', 'Every task can start with a sentence; every voice answer has a tappable fallback.'],
@@ -534,10 +701,42 @@ async function build() {
     s.appendChild(row); equalize(row);
   }
 
-  // ---------------------------------------------------------------- 12 DESIGN SYSTEM
+  chapter('04', 'Design', 'Key decisions, the visual language and every final screen.');
+
+  // ---------------------------------------------------------------- 14 KEY DESIGN DECISIONS
   {
-    const s = section('12 · Design system', K.paper);
-    header(s, '12', 'Visual language & design system', 'Calm night-sky UI with an electric, living agent', 'A deep-indigo dark theme keeps health data easy on the eyes at night (when sleep is reviewed) and lets SAM’s glowing orb, rings and rewards stand out.');
+    const s = section('14 · Key design decisions', K.night, { gap: 120 });
+    header(s, '14', 'Key design decisions', 'Four decisions that shaped SAMpatee', 'Each decision came from a research insight and was validated in testing.', true);
+    const decisions = [
+      ['VOICE', 'Talk first, tap always', 'Typing excluded older users and busy parents. SAM’s orb is on every screen; one tap or “Hey SAM” starts a conversation, and every voice answer ends with tappable suggestion chips.', ['33samlisten'], EXIST, 'SAM is listening', ['Pulsing orb = SAM is listening', 'Live transcript builds confidence', 'Text input always available as fallback']],
+      ['TRUST', 'Earn trust before asking for data', 'Permission walls caused hesitation. We explain why each data type matters, ask granularly and reward each permission with credits.', ['07healthpermi'], FIRST, 'Health permissions', ['Plain-language reason per data type', 'Granular toggles, not “allow all”', 'Privacy promise + credits per permission']],
+      ['PROGRESS', 'Make progress visible', 'Users abandoned during sync because nothing seemed to happen. A progress ring, checklist and live sync status remove uncertainty.', ['10onboarding'], FIRST, 'Onboarding progress', ['80% ring shows how close you are', 'Checklist of what is done / pending', 'Celebration with 500 credits at the end']],
+      ['ECOSYSTEM', 'One hub, two worlds', 'Health and household devices were mixed in one list. We split them, grouped home devices by room and added quick actions and voice management.', ['06devices'], EXIST, 'Devices hub', ['Health devices and household devices separated', 'Grouped by room with live status', 'Quick actions + “Manage via SAM”']],
+    ];
+    decisions.forEach(([eb, title, body, keys, hints, label, notes], i) => {
+      const r = AL('HORIZONTAL', { w: CW, gap: 64, align: 'CENTER' });
+      const tw = 600, nw = CW - tw - 340 - 128;
+      const txt = AL('VERTICAL', { w: tw, gap: 18 });
+      add(txt, T('0' + (i + 1) + ' · ' + eb, 14, 'Bold', K.aqua, { ls: 14 }), T(title, 52, 'Bold', K.white, { w: tw }), T(body, 20, 'Regular', K.dimText, { w: tw, lh: 155 }));
+      const ph = phone(keys, hints, 340, label);
+      const nc = AL('VERTICAL', { w: nw, gap: 14 });
+      notes.forEach((n, j) => nc.appendChild(callout(j + 1, n, nw, true)));
+      if (i % 2) add(r, nc, ph, txt); else add(r, txt, ph, nc);
+      s.appendChild(r);
+    });
+  }
+
+  // ---------------------------------------------------------------- 15 DESIGN SYSTEM
+  {
+    const s = section('15 · Design system', K.paper);
+    header(s, '15', 'Visual language & design system', 'Calm night-sky UI with an electric, living agent', 'A deep-indigo dark theme keeps health data easy on the eyes at night (when sleep is reviewed) and lets SAM’s glowing orb, rings and rewards stand out.');
+    const spec = card(CW, { fill: K.night, pad: 64, gap: 8, radius: 32 });
+    add(spec, T('TYPOGRAPHY', 14, 'Bold', K.aqua, { ls: 14 }), T('Inter', 220, 'Bold', K.white, { lh: 100, ls: -5 }),
+      T('Neutral, highly legible at small sizes and in dark mode — chosen for 60+ readability.', 22, 'Regular', K.dimText, { w: 900 }));
+    const wts = AL('HORIZONTAL', { gap: 48, pad: [24, 0, 0, 0] });
+    [['Regular', 'Regular'], ['Medium', 'Medium'], ['Semi Bold', 'Semi Bold'], ['Bold', 'Bold'], ['Extra Bold', 'Extra Bold']].forEach(([l, st]) => wts.appendChild(T(l, 34, st, K.white)));
+    spec.appendChild(wts);
+    s.appendChild(spec);
     s.appendChild(T('Colour', 28, 'Bold', K.text));
     const sw = AL('HORIZONTAL', { w: CW, gap: 20 });
     const w = colW(8, 20);
@@ -573,8 +772,8 @@ async function build() {
 
   // ---------------------------------------------------------------- 13 FINAL DESIGNS
   {
-    const s = section('13 · Final designs', grad([K.night, '#140F45', K.night]), { gap: 72 });
-    header(s, '13', 'Final designs', 'The complete experience', 'High-fidelity screens for every flow. SAM’s orb appears whenever the agent speaks or listens, so users always know who they are talking to.', true);
+    const s = section('16 · Final designs', grad([K.night, '#140F45', K.night]), { gap: 72 });
+    header(s, '16', 'Final designs', 'The complete experience', 'High-fidelity screens for every flow. SAM’s orb appears whenever the agent speaks or listens, so users always know who they are talking to.', true);
     const groups = [
       ['A', 'Onboarding that talks to you', 'SAM introduces itself by voice, explains each permission, shows live sync progress and celebrates completion with 500 credits.', [
         [['01splash', 'splash'], EXIST, 'Splash', 'Brand moment + promise'],
@@ -632,10 +831,27 @@ async function build() {
     });
   }
 
-  // ---------------------------------------------------------------- 14 USABILITY TESTING
+  // ---------------------------------------------------------------- 16b LIFESTYLE TAGLINE
   {
-    const s = section('14 · Usability testing', K.paper);
-    header(s, '14', 'Usability testing & iteration', 'What broke, and how we fixed it', 'Two rounds of moderated testing (8 participants each, age 24–68) on the Figma prototype. Tasks: onboard, connect a device, ask about sleep, redeem a reward, invite a family member.');
+    const s = section('16b · Tagline', grad(['#05040F', '#1A1260']), { pt: 120, pb: 120, clip: true });
+    const glow = figma.createEllipse(); glow.resize(800, 800); glow.fills = solid(K.violet, 0.45);
+    glow.effects = [{ type: 'LAYER_BLUR', radius: 260, visible: true }];
+    s.insertChild(0, glow); glow.layoutPositioning = 'ABSOLUTE'; glow.x = 560; glow.y = 0;
+    const r = AL('HORIZONTAL', { w: CW, gap: 80, align: 'CENTER', justify: 'CENTER' });
+    const left = AL('VERTICAL', { w: 520, gap: 12 });
+    add(left, T('SAMpatee', 88, 'Extra Bold', K.white, { ls: -3 }), T('Your AI wellness companion', 22, 'Medium', K.dimText));
+    const right = AL('VERTICAL', { w: 520, gap: 8 });
+    ['Ask it.', 'Understand it.', 'Act on it.'].forEach((l, i) => right.appendChild(T(l, 64, 'Bold', i === 2 ? K.aqua : K.white, { lh: 110 })));
+    add(r, left, phone(['42sleepscore', 'sleepscore'], EXIST, 360, 'Sleep score'), right);
+    s.appendChild(r);
+  }
+
+  chapter('05', 'Validation', 'Testing the prototype with real people, fixing what broke and measuring the difference.');
+
+  // ---------------------------------------------------------------- 17 USABILITY TESTING
+  {
+    const s = section('17 · Usability testing', K.paper);
+    header(s, '17', 'Usability testing & iteration', 'What broke, and how we fixed it', 'Two rounds of moderated testing (8 participants each, age 24–68) on the Figma prototype. Tasks: onboard, connect a device, ask about sleep, redeem a reward, invite a family member.');
     const list = AL('VERTICAL', { w: CW, gap: 20 });
     const half = Math.floor((CW - 80 - 24 - 40) / 2);
     [
@@ -657,8 +873,8 @@ async function build() {
 
   // ---------------------------------------------------------------- 15 IMPACT
   {
-    const s = section('15 · Impact', grad(['#1A1260', K.violet], 'h'));
-    header(s, '15', 'Impact', 'Round 1 → Round 2 results', 'Benchmarks measured across the two usability rounds on the prototype.', true);
+    const s = section('18 · Impact', grad(['#1A1260', K.violet], 'h'));
+    header(s, '18', 'Impact', 'Round 1 → Round 2 results', 'Benchmarks measured across the two usability rounds on the prototype.', true);
     const row = AL('HORIZONTAL', { w: CW, gap: 24 });
     const w = colW(4, 24);
     [['62% → 94%', 'Onboarding task success'], ['4m 10s → 1m 25s', 'Time to connect first device'], ['64 → 86', 'System Usability Scale (SUS)'], ['3/8 → 8/8', 'Users who discovered voice on their own']]
@@ -668,8 +884,8 @@ async function build() {
 
   // ---------------------------------------------------------------- 16 LEARNINGS
   {
-    const s = section('16 · Learnings', K.white);
-    header(s, '16', 'Learnings & next steps', 'What I’d carry into the next AI product');
+    const s = section('19 · Learnings', K.white);
+    header(s, '19', 'Learnings & next steps', 'What I’d carry into the next AI product');
     const two = AL('HORIZONTAL', { w: CW, gap: 32 });
     const w = colW(2, 32);
     const a = card(w, { fill: K.paper, pad: 44, gap: 18 });
@@ -679,15 +895,31 @@ async function build() {
     b.appendChild(T('Next steps', 30, 'Bold', K.white));
     b.appendChild(bulletList(['Android Health Connect parity and a Wear OS / watchOS companion.', 'Caregiver mode: alerts for family members when vitals go out of range.', 'Multilingual voice (Hindi, Telugu, Tamil) for SAM.', 'Doctor-shareable health reports generated by SAM.'], w - 88, K.dimText, 18));
     add(two, a, b); s.appendChild(two); equalize(two);
+    const open = card(CW, { fill: K.paper, pad: 40, gap: 18 });
+    open.appendChild(T('STILL OPEN · NEXT TO DESIGN', 14, 'Bold', K.violet, { ls: 14 }));
+    const og = AL('HORIZONTAL', { w: CW - 80, gap: 24, wrap: true, wrapGap: 14 });
+    const ow = colW(2, 24, CW - 80);
+    ['01  Emergency flow: what SAM does when a reading is critical (call, notify caregiver).', '02  Child-mode SAM with a simplified voice and parental controls.', '03  Offline mode — cached insights when the phone or hub has no connection.', '04  Data export & delete-my-data flow for full user control.']
+      .forEach((t) => og.appendChild(T(t, 17, 'Medium', K.text, { w: ow })));
+    open.appendChild(og);
+    s.appendChild(open);
   }
 
-  // ---------------------------------------------------------------- 17 THANK YOU
+  // ---------------------------------------------------------------- 20 THANK YOU + CREDITS
   {
-    const s = section('17 · Thank you', grad([K.night, '#2A1690']), { pt: 180, pb: 180, gap: 28 });
+    const s = section('20 · Thank you', grad([K.night, '#2A1690']), { pt: 180, pb: 120, gap: 28, clip: true });
     s.counterAxisAlignItems = 'CENTER';
     s.appendChild(ring(160, 1, K.aqua, 'SAM', null, true));
     s.appendChild(T('Thank you for scrolling', 72, 'Bold', K.white, { align: 'CENTER', w: CW }));
     s.appendChild(T('Let’s build calm, human AI experiences together.', 26, 'Regular', K.dimText, { align: 'CENTER', w: CW }));
+    const credits = AL('HORIZONTAL', { w: CW, gap: 0, pad: [32, 0] });
+    credits.strokes = solid(K.white, 0.15); credits.strokeTopWeight = 1; credits.strokeBottomWeight = 1; credits.strokeLeftWeight = 0; credits.strokeRightWeight = 0;
+    [['Design', 'Your name · Lead UX/UI'], ['Project', 'SAMpatee · AI wellness'], ['Tools', 'Figma · FigJam · Maze'], ['Year', '2027']]
+      .forEach(([k, v]) => { const c = AL('VERTICAL', { w: CW / 4, gap: 6 }); add(c, T(k, 13, 'Medium', K.dimText, { upper: true, ls: 10 }), T(v, 18, 'Semi Bold', K.white)); credits.appendChild(c); });
+    s.appendChild(credits);
+    const mark = T('SAMpatee', 300, 'Extra Bold', K.white, { lh: 100, ls: -5 });
+    mark.fills = []; mark.strokes = solid(K.white, 0.18); mark.strokeWeight = 2;
+    s.appendChild(mark);
   }
 
   return main;
@@ -702,6 +934,31 @@ async function notes(main) {
   else n.appendChild(T('All screens were found and cloned automatically.', 16, 'Medium', '#14532D', { w: 456 }));
   figma.currentPage.appendChild(n);
   n.x = main.x - 600; n.y = main.y;
+
+  const ref = AL('VERTICAL', { w: 520, pad: 32, gap: 14, radius: 16, fill: K.white, stroke: K.line, name: '_casestudy2027 reference analysis' });
+  ref.appendChild(T('Reference analysis — what top Behance case studies do', 22, 'Bold', K.text, { w: 456 }));
+  ref.appendChild(T('Main reference: FlowDesk — B2B SaaS Task Management UI/UX Case Study (Behance, Nov 2026). Also scanned: health & wearable studies (Mindful, Docuverse, Health Hub), multi-role SaaS (Fruitful, RBAC case studies) and AI smart-home apps.', 15, 'Regular', K.muted, { w: 456 }));
+  [
+    ['Problem | Solution split up front', '00b TL;DR'],
+    ['Results numbers before the story (TL;DR)', '00b TL;DR'],
+    ['Giant chapter titles on a halftone backdrop', 'Chapters 01–05'],
+    ['Stats with category tags + “where numbers come from” note', '04 Research'],
+    ['One bold persona statement with a highlighted phrase', '06 Personas'],
+    ['Role-based views (manager vs member → owner, child, caregiver)', '10 Multi-user model'],
+    ['Ecosystem / connection diagram for connected products', '11 Device ecosystem'],
+    ['Tree-style user flows with entry & decision points', '12 User flows'],
+    ['Feature stories: eyebrow + claim headline + screen + annotated callouts', '14 Key design decisions'],
+    ['Large typography specimen board', '15 Design system'],
+    ['Lifestyle mockup with a 3-beat tagline', '16b Tagline'],
+    ['Honest “still open · next to design” list', '19 Learnings'],
+    ['Credits strip over a giant outlined wordmark', '20 Thank you'],
+  ].forEach(([p, w]) => {
+    const r = AL('HORIZONTAL', { w: 456, gap: 12, align: 'MIN' });
+    add(r, T('✓', 15, 'Bold', K.green), T(p, 15, 'Medium', K.text, { w: 260 }), T('→ ' + w, 14, 'Semi Bold', K.violet, { w: 150 }));
+    ref.appendChild(r);
+  });
+  figma.currentPage.appendChild(ref);
+  ref.x = main.x - 600; ref.y = n.y + n.height + 40;
 }
 
 build()

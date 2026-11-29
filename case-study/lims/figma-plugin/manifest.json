@@ -1,0 +1,9 @@
+{
+  "name": "casestudy2027 builder (LIMS)",
+  "id": "casestudy2027-lims-builder",
+  "api": "1.0.0",
+  "main": "code.js",
+  "editorType": ["figma"],
+  "documentAccess": "dynamic-page",
+  "networkAccess": { "allowedDomains": ["none"] }
+}
